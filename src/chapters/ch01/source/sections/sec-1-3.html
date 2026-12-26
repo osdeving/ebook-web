@@ -1,11 +1,11 @@
 <section class="section" id="sec-1-3" data-layer="source">
   <h2><span class="section-number">1.3</span> Aritmética modular</h2>
 
-  <p>Talvez você tenha encontrado na escola a “aritmética do relógio”, na qual, depois de chegar a \(12\), o número seguinte é \(1\). Isso conduz a equações de aparência estranha, como</p>
+  <p>Talvez você tenha aprendido na escola a “aritmética do relógio”. Nela, depois do \(12\) vem o \(1\). Daí surgem equações que parecem estranhas, como</p>
   <div class="display-math">\[6+9=3\qquad\text{e}\qquad2-3=11.\]</div>
-  <p>Elas parecem estranhas, mas são verdadeiras quando usamos a aritmética do relógio, pois, por exemplo, 11 horas está 3 horas antes de 2 horas. Assim, o que realmente fazemos é primeiro calcular \(2-3=-1\) e depois somar \(12\) à resposta. Do mesmo modo, 9 horas depois de 6 horas são 3 horas, pois \(6+9-12=3\).</p>
+  <p>Embora pareçam estranhas, essas equações são verdadeiras na aritmética do relógio. Por exemplo, se voltarmos três horas a partir das duas, chegamos às onze. O que fazemos, na verdade, é calcular \(2-3=-1\) e depois somar \(12\) ao resultado. Do mesmo modo, nove horas depois das seis são três horas, pois \(6+9-12=3\).</p>
 
-  <p>A teoria das congruências é um método poderoso da teoria dos números baseado na ideia simples da aritmética do relógio.</p>
+  <p>A teoria das congruências, um método poderoso da teoria dos números, se baseia nessa ideia simples da aritmética do relógio.</p>
 
   <aside class="semantic definition" id="def-1-congruence">
     <div class="semantic-header"><span class="semantic-label">Definição</span></div>
@@ -28,7 +28,7 @@
     <p>são os números divisíveis por \(m\), isto é, os múltiplos de \(m\).</p>
   </aside>
 
-  <p>A notação de congruência é tão útil porque as congruências se comportam de modo muito semelhante às igualdades, como indica a proposição a seguir.</p>
+  <p>A notação de congruência é tão útil porque as congruências se comportam de maneira muito parecida com as igualdades, como mostra a proposição a seguir.</p>
 
   <aside class="semantic proposition" id="prop-1-13">
     <div class="semantic-header"><span class="semantic-label">Proposição</span><span class="semantic-title">1.13</span></div>
@@ -48,13 +48,13 @@
     <div class="semantic-header"><span class="semantic-label">Demonstração</span></div>
     <p><strong>(a)</strong> Deixamos esta parte como exercício; veja o <a href="#exercicio-1-15" data-source-xref>Exercício 1.15</a>.</p>
     <p><strong>(b)</strong> Suponha primeiro que \(\gcd(a,m)=1\). Então o <a href="#theorem-1-11" data-source-xref>Teorema 1.11</a> nos diz que podemos encontrar inteiros \(u\) e \(v\) que satisfazem \(au+mv=1\). Isso significa que \(au-1=-mv\) é divisível por \(m\); portanto, por definição, \(au\equiv1\pmod m\). Em outras palavras, podemos tomar \(b=u\).</p>
-    <p>Na outra direção, suponha que \(a\) tenha um inverso módulo \(m\), digamos \(ab\equiv1\pmod m\). Isso significa que \(ab-1=cm\) para algum inteiro \(c\). Segue que \(\gcd(a,m)\) divide \(ab-cm=1\), de modo que \(\gcd(a,m)=1\). Isso completa a demonstração de que \(a\) tem um inverso módulo \(m\) se, e somente se, \(\gcd(a,m)=1\). Resta mostrar que o inverso é único módulo \(m\).</p>
+    <p>Reciprocamente, suponha que \(a\) tenha um inverso módulo \(m\), digamos \(ab\equiv1\pmod m\). Isso significa que \(ab-1=cm\) para algum inteiro \(c\). Logo, \(\gcd(a,m)\) divide \(ab-cm=1\), de modo que \(\gcd(a,m)=1\). Assim, demonstramos que \(a\) tem um inverso módulo \(m\) se, e somente se, \(\gcd(a,m)=1\). Resta mostrar que o inverso é único módulo \(m\).</p>
     <p>Suponha, portanto, que \(ab_1\equiv ab_2\equiv1\pmod m\). Então</p>
     <div class="display-math">\[b_1\equiv b_1\cdot1\equiv b_1(ab_2)\equiv(b_1a)b_2\equiv1\cdot b_2\equiv b_2\pmod m,\]</div>
     <p>o que completa a demonstração da <a href="#prop-1-13" data-source-xref>Proposição 1.13</a>.</p>
   </div>
 
-  <p>A <a href="#prop-1-13" data-source-xref>Proposição 1.13(b)</a> diz que, se \(\gcd(a,m)=1\), então existe um inverso \(b\) de \(a\) módulo \(m\). Isso tem a curiosa consequência de que a fração \(a^{-1}=1/a\) possui uma interpretação significativa no mundo dos inteiros módulo \(m\): \(a^{-1}\) módulo \(m\) é o único número \(b\) módulo \(m\) que satisfaz a congruência \(ab\equiv1\pmod m\).</p>
+  <p>A <a href="#prop-1-13" data-source-xref>Proposição 1.13(b)</a> diz que, se \(\gcd(a,m)=1\), então existe um inverso \(b\) de \(a\) módulo \(m\). Daí vem uma consequência curiosa. A fração \(a^{-1}=1/a\) tem sentido ao trabalharmos com inteiros módulo \(m\). De fato, \(a^{-1}\) módulo \(m\) é o único número \(b\) módulo \(m\) que satisfaz a congruência \(ab\equiv1\pmod m\).</p>
 
   <aside class="semantic example" id="example-1-14">
     <div class="semantic-header"><span class="semantic-label">Exemplo</span><span class="semantic-title">1.14</span></div>
@@ -109,7 +109,7 @@
 
   <aside class="semantic remark" id="remark-1-16">
     <div class="semantic-header"><span class="semantic-label">Observação</span><span class="semantic-title">1.16</span></div>
-    <p>Se você estudou teoria dos anéis, reconhecerá que \(\mathbb Z/m\mathbb Z\) é o anel quociente de \(\mathbb Z\) pelo ideal principal \(m\mathbb Z\), e que os números \(0,1,\ldots,m-1\) são, na realidade, representantes das classes laterais das classes de congruência que constituem os elementos de \(\mathbb Z/m\mathbb Z\). Para uma discussão de classes de congruência e anéis quociente em geral, veja a <a href="../ch02/#sec-2-10-2" data-source-xref>Seção 2.10.2</a>.</p>
+    <p>Se você estudou teoria dos anéis, reconhecerá que \(\mathbb Z/m\mathbb Z\) é o anel quociente de \(\mathbb Z\) pelo ideal principal \(m\mathbb Z\). Os números \(0,1,\ldots,m-1\) são, na verdade, representantes das classes de congruência que constituem os elementos de \(\mathbb Z/m\mathbb Z\). Essas classes são as classes laterais de \(m\mathbb Z\) em \(\mathbb Z\). Para uma discussão sobre classes de congruência e anéis quociente em geral, veja a <a href="../ch02/#sec-2-10-2" data-source-xref>Seção 2.10.2</a>.</p>
   </aside>
 
   <aside class="semantic definition" id="def-1-units">

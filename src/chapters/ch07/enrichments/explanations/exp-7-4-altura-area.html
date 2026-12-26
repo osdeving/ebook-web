@@ -1,0 +1,18 @@
+<div class="explanation-body">
+  <p class="supplement-lead">Imagine que você segura a base de um paralelogramo e desliza o lado oposto na horizontal. O contorno muda, mas a altura e a área continuam iguais. O determinante registra essa área com um sinal.</p>
+  <p>Para ver isso em uma base qualquer do plano, tome os vetores \(\mathbf u=(a,b)\) e \(\mathbf v=(c,d)\). O lado que escolhemos como base tem comprimento \(\sqrt{a^2+b^2}\). Uma perpendicular a ele aponta na direção de \((-b,a)\), pois o produto escalar com \(\mathbf u\) é zero.</p>
+  <p>Dividindo esse vetor pelo seu comprimento, obtemos uma perpendicular de comprimento unitário. A altura é o valor absoluto da projeção de \(\mathbf v\) nessa direção.</p>
+  <div class="display-math">\[
+    h=\left|\mathbf v\cdot\frac{(-b,a)}{\sqrt{a^2+b^2}}\right|
+      =\frac{|ad-bc|}{\sqrt{a^2+b^2}}.
+  \]</div>
+  <p>Ao multiplicar a altura pelo comprimento da base, o denominador se cancela.</p>
+  <div class="display-math">\[
+    \text{Área}=\sqrt{a^2+b^2}\,h
+      =|ad-bc|=\left|\det\begin{pmatrix}a&amp;b\\c&amp;d\end{pmatrix}\right|.
+  \]</div>
+  <p>Se trocarmos a ordem dos vetores, o determinante muda de sinal. O paralelogramo continua o mesmo. É por isso que a Proposição 7.20 usa o valor absoluto.</p>
+  <div class="quick-check">
+    <p>Com \(\mathbf u=(3,4)\) e \(\mathbf v=(0,5)\), a base mede \(5\) e a altura mede \(3\). A área é \(15\). O comprimento de \(\mathbf v\) também é \(5\), mas só a sua componente perpendicular à base entra no cálculo da altura.</p>
+  </div>
+</div>

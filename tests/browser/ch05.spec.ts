@@ -19,7 +19,7 @@ const watchBrowserErrors = (page: Page) => {
 test("o capítulo 5 publica fonte, exercícios e todas as camadas", async ({ page }) => {
   const errors = watchBrowserErrors(page);
   await page.goto("/");
-  await expect(page.locator(".chapter-card")).toHaveCount(5);
+  await expect(page.locator(".chapter-card")).toHaveCount(7);
   await expect(page.getByRole("heading", { name: "Combinatória, probabilidade e teoria da informação" })).toBeVisible();
 
   await page.goto("/chapters/ch05/");
@@ -139,7 +139,7 @@ test("capítulo 5, cards e retorno à biblioteca cabem em 320 px", async ({ page
   await expect(home).toBeVisible();
   await home.click();
   await expect(page).toHaveURL(/\/$/);
-  await expect(page.getByRole("heading", { name: "Explore o conteúdo de forma dinâmica." })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Introdução à criptografia matemática" })).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   expect(errors).toEqual([]);
 });

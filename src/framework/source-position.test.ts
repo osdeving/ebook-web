@@ -1,9 +1,29 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { parseHTML } from 'linkedom';
-import { placeSourceAnchor, sourcePositionFromPoint, sourceSectionLabel } from './source-position';
+import { placeSourceAnchor, recoverSourceOffset, sourcePositionFromPoint, sourceSectionLabel } from './source-position';
 
 describe('posições persistentes no texto-fonte', () => {
   afterEach(() => vi.unstubAllGlobals());
+
+  it('recupera somente citações únicas na seção, com espaços e camadas ignoradas', () => {
+    const { document, window } = parseHTML(`<html><body><article>
+      <section id="s"><h2>Título novo</h2>
+        <aside data-origin="editorial">Alfa beta</aside>
+        <p>Texto revisto.   Alfa <em>beta</em>. Repetido. Repetido.</p>
+      </section>
+    </article></body></html>`);
+    vi.stubGlobal('document', document);
+    vi.stubGlobal('Node', window.Node);
+    vi.stubGlobal('NodeFilter', window.NodeFilter);
+    const article = document.querySelector<HTMLElement>('article')!;
+    const offset = recoverSourceOffset(article, 's', 'Alfa beta');
+    const marker = document.createElement('span');
+    expect(placeSourceAnchor(article, { sectionId: 's', offset: offset! }, marker)).toBe(true);
+    expect(marker.nextSibling?.textContent).toBe('Alfa ');
+    expect(recoverSourceOffset(article, 's', 'Repetido')).toBeUndefined();
+    expect(recoverSourceOffset(article, 's', 'Texto antigo')).toBeUndefined();
+    expect(recoverSourceOffset(article, 'outra', 'Alfa beta')).toBeUndefined();
+  });
 
   it('ignora conteúdo editorial ao calcular e restaurar um deslocamento', () => {
     const { document, window } = parseHTML(`

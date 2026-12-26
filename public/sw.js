@@ -1,5 +1,5 @@
 /* Ebook Web: shell offline conservador e atualização transparente. */
-const CACHE_VERSION = "ebook-web-v7";
+const CACHE_VERSION = "ebook-web-v8";
 const BASE = new URL("./", self.location.href);
 const CORE = [
   "./",
@@ -8,6 +8,8 @@ const CORE = [
   "./chapters/ch03/",
   "./chapters/ch04/",
   "./chapters/ch05/",
+  "./chapters/ch06/",
+  "./chapters/ch07/",
   "./references/",
   "./search/",
   "./glossary/",

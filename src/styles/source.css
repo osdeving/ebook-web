@@ -120,3 +120,14 @@ tbody tr:hover { background: color-mix(in srgb, var(--accent-soft) 45%, transpar
 .exercise-number { color: var(--coral); font-weight: 850; }
 .end-marker { display: grid; place-items: center; gap: .65rem; margin-top: 3rem; padding: 2rem; border: 1px dashed var(--line-strong); border-radius: var(--radius); color: var(--muted); text-align: center; }
 .end-marker::before { content: "∎"; color: var(--accent); font-family: Georgia, serif; font-size: 2rem; }
+
+.figure img { display: block; max-width: 100%; height: auto; margin-inline: auto; }
+.book-figure { width: 100%; border-radius: .4rem; }
+.reader :where(.chapter-section, .section) > p {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.13em;
+  line-height: 1.74;
+}
+.reader > p { font: 1.13em/1.74 Georgia, "Times New Roman", serif; }
+.table-wrap th { background: var(--surface); }
+.table-wrap th[scope="row"] { position: sticky; left: 0; box-shadow: 1px 0 var(--line); }

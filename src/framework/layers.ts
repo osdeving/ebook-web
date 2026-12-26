@@ -31,7 +31,11 @@ export function mountLayers(options: LayerOptions): LayerController {
       });
       queryAll<HTMLInputElement>(`[data-layer-toggle="${layer}"]`).forEach((input) => { input.checked = visible; });
       const count = options.root.querySelectorAll(`[data-layer="${layer}"]`).length;
-      queryAll<HTMLElement>(`[data-layer-count="${layer}"]`).forEach((label) => { label.textContent = String(count); });
+      queryAll<HTMLElement>(`[data-layer-count="${layer}"]`).forEach((label) => {
+        label.textContent = String(count);
+        const option = label.closest<HTMLElement>(".enrichment-layer-option");
+        if (option) option.hidden = count === 0;
+      });
     });
     options.preferences.layers = [...active];
     if (persist) options.persist();

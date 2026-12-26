@@ -1,4 +1,5 @@
 import { parseHTML } from "linkedom";
+import { compactText, describeSourceNode, SOURCE_TARGET_SELECTOR } from "../framework/search-targets";
 import type {
   ChapterDefinition,
   EnrichmentLayer,
@@ -89,20 +90,6 @@ interface LinkOrigin {
   context: string;
 }
 
-const SOURCE_TARGET_SELECTOR = [
-  "section[id]",
-  ".semantic[id]",
-  ".algorithm[id]",
-  ".proof[id]",
-  ".exercise[id]",
-  ".equation[id]",
-  ".numbered-equation[id]",
-  "figure[id]",
-  ".figure[id]",
-  ".table-wrap[id]",
-  "table[id]",
-].join(",");
-
 export function normalizeDiscoveryText(value: string): string {
   return value
     .normalize("NFD")
@@ -132,7 +119,7 @@ export function buildSearchIndex(
           id: `${chapter.slug}-${id}`,
           title: descriptor.title,
           excerpt: excerpt(text),
-          searchText: normalizeDiscoveryText(`${descriptor.title} ${text}`),
+          searchText: text,
           kind: descriptor.kind,
           kindLabel: descriptor.kindLabel,
           href: `chapters/${chapter.slug}/#${id}`,
@@ -149,8 +136,7 @@ export function buildSearchIndex(
         id: `${chapter.slug}-${enrichment.id}`,
         title: enrichment.title,
         excerpt: excerpt(rawContent || `Recurso da camada ${layerLabel(enrichment.layer)}.`),
-        searchText: normalizeDiscoveryText([
-          enrichment.title,
+        searchText: compactText([
           rawContent,
           ...(enrichment.tags ?? []),
         ].join(" ")),
@@ -169,7 +155,7 @@ export function buildSearchIndex(
       id: `reference-${reference.number}`,
       title: `Referência ${reference.number}`,
       excerpt: reference.citation,
-      searchText: normalizeDiscoveryText(`${reference.number} ${reference.citation} ${reference.doi ?? ""}`),
+      searchText: compactText(`${reference.citation} ${reference.doi ?? ""}`),
       kind: "reference",
       kindLabel: "Referência",
       href: `references/#ref-${reference.number}`,
@@ -180,7 +166,7 @@ export function buildSearchIndex(
       id: `glossary-${term.id}`,
       title: term.term,
       excerpt: term.definition,
-      searchText: normalizeDiscoveryText(`${term.term} ${term.aliases.join(" ")} ${term.definition} ${term.category}`),
+      searchText: compactText(`${term.definition} ${term.aliases.join(" ")} ${term.category}`),
       kind: "glossary",
       kindLabel: "Glossário",
       href: `glossary/#term-${term.id}`,
@@ -192,7 +178,7 @@ export function buildSearchIndex(
       id: `symbol-${symbol.id}`,
       title: symbol.symbol,
       excerpt: symbol.meaning,
-      searchText: normalizeDiscoveryText(`${symbol.symbol} ${symbol.meaning}`),
+      searchText: compactText(symbol.meaning),
       kind: "symbol",
       kindLabel: "Símbolo",
       href: `glossary/#symbol-${symbol.id}`,
@@ -204,7 +190,7 @@ export function buildSearchIndex(
       id: `path-${path.id}`,
       title: path.title,
       excerpt: path.description,
-      searchText: normalizeDiscoveryText(`${path.title} ${path.tagline} ${path.description} ${path.steps.map(({ title, why }) => `${title} ${why}`).join(" ")}`),
+      searchText: compactText(`${path.tagline} ${path.description} ${path.steps.map(({ title, why }) => `${title} ${why}`).join(" ")}`),
       kind: "path",
       kindLabel: "Rota de estudo",
       href: `study/#path-${path.id}`,
@@ -309,10 +295,6 @@ function parseFragment(html: string): Document {
   return parseHTML(`<!doctype html><html><body>${html}</body></html>`).document as unknown as Document;
 }
 
-function compactText(value: string): string {
-  return value.replace(/\s+/gu, " ").trim();
-}
-
 function excerpt(value: string, limit = 280): string {
   const text = compactText(value);
   if (text.length <= limit) return text;
@@ -346,48 +328,6 @@ function mathSafeBoundary(value: string, preferredBoundary: number): number {
     cursor = end;
   }
   return preferredBoundary;
-}
-
-function describeSourceNode(node: HTMLElement): { title: string; kind: SearchKind; kindLabel: string } {
-  if (node.matches(".exercise")) {
-    const number = compactText(node.querySelector(".exercise-number")?.textContent ?? node.id.replace("exercicio-", ""));
-    return { title: `Exercício ${number.replace(/\.$/u, "")}`, kind: "exercise", kindLabel: "Exercício" };
-  }
-  if (node.matches(".algorithm")) {
-    const title = compactText(node.querySelector("h3, h4, strong")?.textContent ?? node.id);
-    return { title, kind: "algorithm", kindLabel: "Algoritmo" };
-  }
-  if (node.matches(".semantic")) {
-    const label = compactText(node.querySelector(".semantic-label")?.textContent ?? "Resultado");
-    const explicitTitle = compactText(node.querySelector(".semantic-title")?.textContent ?? "");
-    const namedTerm = compactText(node.querySelector("p strong")?.textContent ?? "");
-    const title = [label, explicitTitle || namedTerm].filter(Boolean).join(" · ");
-    return { title, kind: semanticKind(node), kindLabel: label };
-  }
-  if (node.matches(".equation, .numbered-equation")) {
-    const number = compactText(node.querySelector(".equation-number")?.textContent ?? node.id);
-    return { title: `Equação ${number}`, kind: "equation", kindLabel: "Equação" };
-  }
-  if (node.matches("figure, .figure")) {
-    const caption = compactText(node.querySelector("figcaption")?.textContent ?? node.id);
-    return { title: caption, kind: "figure", kindLabel: "Figura" };
-  }
-  if (node.matches(".table-wrap, table")) {
-    const caption = compactText(node.querySelector("caption")?.textContent ?? node.id);
-    return { title: caption, kind: "table", kindLabel: "Tabela" };
-  }
-  const heading = compactText(node.querySelector("h2, h3")?.textContent ?? node.id);
-  return { title: heading, kind: "section", kindLabel: "Seção" };
-}
-
-function semanticKind(node: HTMLElement): SearchKind {
-  if (node.classList.contains("definition")) return "definition";
-  if (node.classList.contains("theorem")) return "theorem";
-  if (node.classList.contains("proposition")) return "proposition";
-  if (node.classList.contains("corollary")) return "corollary";
-  if (node.classList.contains("example")) return "example";
-  if (node.classList.contains("proof")) return "proof";
-  return "remark";
 }
 
 function layerLabel(layer: EnrichmentLayer): string {

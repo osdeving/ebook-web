@@ -115,6 +115,7 @@ export function validatePreferences(
         if (!item || typeof item !== "object" || Array.isArray(item)) return false;
         const bookmark = item as Partial<ReaderPreferences["textBookmarks"][number]>;
         return validLocalId(bookmark.id)
+          && validAnchor(bookmark)
           && validSectionId(bookmark.sectionId)
           && validOffset(bookmark.offset)
           && typeof bookmark.quote === "string"
@@ -130,6 +131,7 @@ export function validatePreferences(
         if (!item || typeof item !== "object" || Array.isArray(item)) return false;
         const note = item as Partial<ReaderPreferences["inkNotes"][number]>;
         return validLocalId(note.id)
+          && validAnchor(note)
           && validSectionId(note.sectionId)
           && validOffset(note.offset)
           && typeof note.label === "string"
@@ -187,6 +189,11 @@ function validLocalId(value: unknown): value is string {
   return typeof value === "string" && value.length > 0 && value.length <= 100;
 }
 
+function validAnchor(value: { sectionStamp?: string; detached?: boolean }): boolean {
+  return (value.sectionStamp === undefined || (typeof value.sectionStamp === 'string' && value.sectionStamp.length <= 40))
+    && (value.detached === undefined || typeof value.detached === 'boolean');
+}
+
 function validSectionId(value: unknown): value is string {
   return typeof value === "string" && value.length > 0 && value.length <= 160;
 }
@@ -207,3 +214,9 @@ function uniqueById<T extends { id: string }>(items: T[]): T[] {
     return true;
   });
 }
+
+export const recentChapterStorage = () => createSafeStorage(
+  "ebook-web.last-chapter",
+  () => "",
+  (value) => typeof value === "string" ? value : "",
+);

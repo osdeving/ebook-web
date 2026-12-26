@@ -108,6 +108,35 @@ export function sourceSectionLabel(article: HTMLElement, sectionId: string): str
   return section?.querySelector<HTMLElement>('h2, h3')?.textContent?.trim() ?? sectionId;
 }
 
+/** Reencontra somente citações inequívocas da mesma seção após uma revisão. */
+export function recoverSourceOffset(article: HTMLElement, sectionId: string, quote: string): number | undefined {
+  const section = article.querySelector<HTMLElement>('#' + cssEscape(sectionId));
+  if (!section || !quote.trim()) return;
+  const text = sourceTextNodes(section).map((node) => node.data).join('');
+  const normalized = text.replace(/\s+/g, ' ');
+  const match = normalized.indexOf(quote);
+  if (match < 0 || match !== normalized.lastIndexOf(quote)) return;
+  // O deslocamento salvo usa as unidades UTF-16 do DOM, inclusive espaços.
+  let offset = match;
+  for (const gap of text.matchAll(/\s+/g)) {
+    if (gap.index >= offset) break;
+    offset += gap[0].length - 1;
+  }
+  return offset;
+}
+
+/** Identificador local da sequência de caracteres que define os deslocamentos. */
+export function sourceSectionStamp(article: HTMLElement, sectionId: string): string | undefined {
+  const section = article.querySelector<HTMLElement>('#' + cssEscape(sectionId));
+  if (!section) return;
+  const text = sourceTextNodes(section).map((node) => node.data).join('');
+  let checksum = 2166136261;
+  for (let i = 0; i < text.length; i++) {
+    checksum = Math.imul(checksum ^ text.charCodeAt(i), 16777619);
+  }
+  return text.length + '-' + (checksum >>> 0).toString(16);
+}
+
 function sourceSection(article: HTMLElement, node: Node): HTMLElement | undefined {
   const element = node.nodeType === Node.ELEMENT_NODE ? node as Element : node.parentElement;
   const section = element?.closest<HTMLElement>('section[id]');

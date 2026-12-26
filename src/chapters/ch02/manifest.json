@@ -5,8 +5,8 @@
   "shortTitle": "Logaritmos discretos",
   "eyebrow": "Capítulo 2 · tradução para português",
   "description": "Da ideia de chave pública aos grupos, algoritmos de logaritmo discreto, anéis de polinômios e corpos finitos.",
-  "sourceHash": "edcbb6db451e1bfce00264e02b41f1597f760d1d06290f05bbe8d662257b8b91",
-  "textLength": 137928,
+  "sourceHash": "ae6d3fbce8d7485cdf8f38c83fd601f9d34bdd3e0a4da85e2026f8dadd35507e",
+  "textLength": 137827,
   "toc": [
     {
       "id": "sec-2-1",

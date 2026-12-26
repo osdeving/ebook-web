@@ -15,7 +15,7 @@ test("a capa e as páginas de descoberta navegam e filtram sem erros", async ({ 
   });
 
   await page.goto("/");
-  await expect(page.locator(".chapter-card")).toHaveCount(5);
+  await expect(page.locator(".chapter-card")).toHaveCount(7);
   const navigation = page.getByRole("navigation", { name: "Navegação principal" });
   await expect(navigation.getByRole("link", { name: "Busca global" })).toHaveAttribute("href", "/search/");
   await expect(navigation.getByRole("link", { name: "Glossário" })).toHaveAttribute("href", "/glossary/");
@@ -40,7 +40,7 @@ test("a capa e as páginas de descoberta navegam e filtram sem erros", async ({ 
   await expect(page).toHaveURL(/\/search\/$/);
 
   await page.goto("/glossary/");
-  await expect(page.locator("[data-glossary-status]")).toHaveText("213 itens");
+  await expect(page.locator("[data-glossary-status]")).toHaveText("224 itens");
   await page.locator("[data-glossary-query]").fill("inverso");
   await page.locator("[data-glossary-chapter]").selectOption("ch01");
   await expect(page.locator("[data-glossary-status]")).toHaveText("3 itens");
@@ -50,7 +50,7 @@ test("a capa e as páginas de descoberta navegam e filtram sem erros", async ({ 
   await expect(page.locator("#term-inverso-modular")).toBeFocused();
 
   await page.goto("/study/");
-  await expect(page.locator("[data-study-path]")).toHaveCount(11);
+  await expect(page.locator("[data-study-path]")).toHaveCount(13);
   await page.locator("[data-path-goal]").selectOption("algoritmos");
   await page.locator("[data-path-duration]").selectOption("medium");
   await expect(page.locator("[data-path-status]")).toHaveText("1 rota");

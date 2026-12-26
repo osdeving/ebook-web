@@ -1,0 +1,28 @@
+[
+  {
+    "id": "exp-6-1-tangente-vertical",
+    "type": "explanation",
+    "layer": "explanation",
+    "kind": "explanation",
+    "tag": "Explicação",
+    "title": "Como provar que a tangente é vertical?",
+    "section": "sec-6-1",
+    "anchor": "ex-6-3",
+    "slot": "#ex-6-3",
+    "file": "exp-6-1-tangente-vertical.html",
+    "order": 0
+  },
+  {
+    "id": "exp-6-2-pares",
+    "type": "explanation",
+    "layer": "explanation",
+    "kind": "explanation",
+    "tag": "Explicação",
+    "title": "Por que os pontos aparecem aos pares?",
+    "section": "sec-6-2",
+    "anchor": "ex-6-8",
+    "slot": "#ex-6-8",
+    "file": "exp-6-2-pares.html",
+    "order": 1
+  }
+]

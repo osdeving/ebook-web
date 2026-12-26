@@ -1267,5 +1267,82 @@
     "category": "Complexidade computacional",
     "chapter": "ch05",
     "href": "chapters/ch05/#def-5-classe-np"
+  },
+  {
+    "id": "curva-eliptica",
+    "term": "Curva elíptica",
+    "aliases": [
+      "equação de Weierstrass"
+    ],
+    "definition": "Nas seções 6.1 e 6.2, o conjunto de soluções de y² = x³ + Ax + B, acrescido do ponto no infinito. Exige-se que 4A³ + 27B² seja diferente de zero.",
+    "category": "Geometria",
+    "chapter": "ch06",
+    "href": "chapters/ch06/#def-6-curva"
+  },
+  {
+    "id": "ponto-infinito",
+    "term": "Ponto no infinito",
+    "aliases": [
+      "elemento neutro da curva"
+    ],
+    "definition": "Ponto adicional que funciona como elemento neutro da soma. Na construção geométrica, toda reta vertical passa por ele.",
+    "category": "Geometria",
+    "chapter": "ch06",
+    "href": "chapters/ch06/#sec-6-1"
+  },
+  {
+    "id": "traco-frobenius",
+    "term": "Traço de Frobenius",
+    "aliases": [
+      "traço da curva"
+    ],
+    "definition": "Diferença entre p + 1 e o número de pontos da curva sobre o corpo com p elementos, incluindo o ponto no infinito.",
+    "category": "Geometria",
+    "chapter": "ch06",
+    "href": "chapters/ch06/#def-6-traco"
+  },
+  {
+    "id": "base-vetorial",
+    "term": "Base de um espaço vetorial",
+    "aliases": [
+      "base vetorial"
+    ],
+    "definition": "Família de vetores linearmente independentes que gera o espaço. Cada vetor do espaço tem uma única expressão como combinação linear dessa família.",
+    "category": "Álgebra linear",
+    "chapter": "ch07",
+    "href": "chapters/ch07/#def-7-3-base"
+  },
+  {
+    "id": "reticulado",
+    "term": "Reticulado",
+    "aliases": [
+      "lattice"
+    ],
+    "definition": "Conjunto das combinações lineares com coeficientes inteiros de uma família de vetores linearmente independentes.",
+    "category": "Álgebra linear",
+    "chapter": "ch07",
+    "href": "chapters/ch07/#def-7-4-reticulado"
+  },
+  {
+    "id": "dominio-fundamental",
+    "term": "Domínio fundamental",
+    "aliases": [
+      "paralelogramo fundamental"
+    ],
+    "definition": "Região formada pelas combinações dos vetores da base com coeficientes entre zero, inclusive, e um, exclusive. Suas translações pelos pontos do reticulado cobrem o espaço gerado pela base sem sobreposição.",
+    "category": "Geometria",
+    "chapter": "ch07",
+    "href": "chapters/ch07/#def-7-4-dominio"
+  },
+  {
+    "id": "covolume",
+    "term": "Covolume",
+    "aliases": [
+      "determinante do reticulado"
+    ],
+    "definition": "Volume de um domínio fundamental. Em dimensão dois, corresponde à área do paralelogramo formado pelos dois vetores da base.",
+    "category": "Geometria",
+    "chapter": "ch07",
+    "href": "chapters/ch07/#def-7-4-determinante"
   }
 ]

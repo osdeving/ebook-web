@@ -1,0 +1,20 @@
+<div class="explanation-body">
+  <p>No Exemplo 6.3, o ponto \(T=(3,0)\) fica exatamente onde os dois ramos da curva se encontram. Para descobrir a direção da tangente, acompanhe a reta que liga \(T\) a um ponto próximo \((x,y)\) da curva.</p>
+  <div class="slow-steps">
+    <div class="step">
+      <span class="step-tag manipulation">Fatoração</span>
+      <p>Como \(3\) é raiz do polinômio do lado direito, podemos escrever</p>
+      <div class="display-math">\[y^2=x^3-15x+18=(x-3)(x^2+3x-6).\]</div>
+      <p>O segundo fator vale \(12\) em \(x=3\). Perto de \(T\), ele continua positivo. Por isso, qualquer ponto próximo de \(T\) com \(y\ne0\) tem \(x>3\).</p>
+    </div>
+    <div class="step">
+      <span class="step-tag manipulation">Limite</span>
+      <p>A cada deslocamento vertical \(y\) corresponde um deslocamento horizontal \(x-3\). A razão entre eles é</p>
+      <div class="display-math">\[\frac{x-3}{y}=\frac{y}{x^2+3x-6}.\]</div>
+      <p>À medida que o ponto se aproxima de \(T\), o numerador tende a zero e o denominador tende a \(12\). A razão tende a zero pelos dois ramos. A direção da reta se aproxima da vertical, logo a tangente é \(X=3\).</p>
+    </div>
+  </div>
+  <div class="quick-check">
+    <p>Se \(y\) vale aproximadamente \(0{,}1\), então \(x-3\) é da ordem de \(0{,}1^2/12\), cerca de \(0{,}00083\). O deslocamento horizontal já é menor que um centésimo do vertical.</p>
+  </div>
+</div>

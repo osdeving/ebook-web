@@ -8,7 +8,7 @@ interface Props {
 const { chapter } = Astro.props;
 const drawerId = `reader-tools-${chapter.slug}`;
 const labels: Record<EnrichmentLayer, { name: string; help: string }> = {
-  explanation: { name: "Explicações", help: "Desenvolvimento lento e intuição matemática" },
+  explanation: { name: "Explicações", help: "Conceitos e demonstrações" },
   lab: { name: "Laboratórios", help: "Explorações interativas" },
   practice: { name: "Práticas", help: "Exercícios com retorno imediato" },
   history: { name: "História", help: "Contexto humano e cronológico" },
@@ -20,8 +20,8 @@ const labels: Record<EnrichmentLayer, { name: string; help: string }> = {
   <header class="enrichment-toolbar__header">
     <div class="enrichment-toolbar__heading">
       <span class="enrichment-toolbar__eyebrow">Leitura em camadas</span>
-      <h2 class="enrichment-toolbar__title">Escolha quanto apoio você quer</h2>
-      <p class="enrichment-toolbar__description">O texto-fonte permanece intacto; estes recursos editoriais podem ser ligados ou ocultados.</p>
+      <h2 class="enrichment-toolbar__title">Recursos de leitura</h2>
+      <p class="enrichment-toolbar__description">Escolha quais recursos aparecem junto à tradução.</p>
     </div>
     <button
       class="enrichment-button enrichment-button--primary"
@@ -36,21 +36,21 @@ const labels: Record<EnrichmentLayer, { name: string; help: string }> = {
     <div class="enrichment-drawer__header">
       <div>
         <span class="enrichment-toolbar__eyebrow">Ferramentas</span>
-        <h2 id={`${drawerId}-title`}>Personalize sua leitura</h2>
+        <h2 id={`${drawerId}-title`}>Ajustes de leitura</h2>
       </div>
       <button class="enrichment-drawer__close" type="button" aria-label="Fechar ferramentas de leitura" data-reader-drawer-close>Fechar</button>
     </div>
 
     <div class="enrichment-drawer__content">
       <fieldset class="enrichment-presets">
-        <legend>Modos prontos</legend>
+        <legend>Modo de leitura</legend>
         <button class="enrichment-preset" type="button" aria-pressed="false" data-layer-preset="source">Só o texto</button>
         <button class="enrichment-preset" type="button" aria-pressed="false" data-layer-preset="guided">Leitura guiada</button>
         <button class="enrichment-preset" type="button" aria-pressed="true" data-layer-preset="explore">Explorar tudo</button>
       </fieldset>
 
       <fieldset class="enrichment-layer-grid">
-        <legend>Camadas opcionais</legend>
+        <legend>Camadas</legend>
         {ENRICHMENT_LAYERS.map((layer) => (
           <label class="enrichment-layer-option" data-layer={layer}>
             <input type="checkbox" checked data-layer-toggle={layer} />
@@ -66,11 +66,11 @@ const labels: Record<EnrichmentLayer, { name: string; help: string }> = {
       <section class="enrichment-panel enrichment-search" aria-labelledby={`${drawerId}-search-title`}>
         <header class="enrichment-panel__header">
           <h3 class="enrichment-panel__title" id={`${drawerId}-search-title`}>Buscar no capítulo</h3>
-          <p class="enrichment-panel__description">A busca inclui o texto e as camadas editoriais montadas.</p>
+          <p class="enrichment-panel__description">Use aspas para buscar uma frase inteira.</p>
         </header>
         <label class="enrichment-visually-hidden" for={`${drawerId}-search`}>Buscar</label>
-        <input class="enrichment-search__input" id={`${drawerId}-search`} type="search" autocomplete="off" data-reader-search />
-        <p class="enrichment-search__status" role="status" data-reader-search-status>Digite ao menos duas letras.</p>
+        <input class="enrichment-search__input" id={`${drawerId}-search`} type="search" autocomplete="off" placeholder="Ex.: ex. 1.25 ou divisibilidade" data-reader-search />
+        <p class="enrichment-search__status" role="status" data-reader-search-status>Digite um termo ou número de seção.</p>
         <div class="enrichment-search__results" data-reader-search-results></div>
       </section>
 

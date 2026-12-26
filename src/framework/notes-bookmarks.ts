@@ -1,4 +1,5 @@
-import { listen } from "./dom";
+import { listen, normalizeText } from "./dom";
+import { revealHash } from "./accessibility";
 import { mountLineAnnotations, updateBookmarkCount } from "./line-annotations";
 import type { ReaderPreferences } from "./types";
 
@@ -16,7 +17,7 @@ export function mountNotesAndBookmarks(options: NotesBookmarksOptions): () => vo
 
   for (const section of sections) {
     const heading = section.querySelector<HTMLElement>("h2, h3");
-    if (!heading || section.querySelector(":scope > .enrichment-section-tools")) continue;
+    if (!heading || section.closest('[data-origin="editorial"]') || section.querySelector(":scope > .enrichment-section-tools")) continue;
     const tools = document.createElement("div");
     tools.className = "enrichment-section-tools";
     tools.dataset.sectionTools = section.id;
@@ -67,10 +68,23 @@ export function mountNotesAndBookmarks(options: NotesBookmarksOptions): () => vo
 
   renderBookmarkList(options);
   cleanups.push(mountLineAnnotations(options));
+  cleanups.push(mountBookmarkFinder());
   cleanups.push(listen(document, "click", ((event: Event) => {
     const target = event.target as Element;
     const link = target.closest<HTMLAnchorElement>("[data-bookmark-link]");
-    if (link) document.querySelector<HTMLElement>(link.hash)?.scrollIntoView({ block: "start" });
+    const mouse = event as MouseEvent;
+    if (link && !event.defaultPrevented && !mouse.ctrlKey && !mouse.metaKey && !mouse.shiftKey && !mouse.altKey) {
+      event.preventDefault();
+      const section = options.article.querySelector<HTMLElement>(link.hash);
+      document.querySelector<HTMLButtonElement>("[data-reader-drawer-close]")?.click();
+      if (location.hash !== link.hash) history.pushState(history.state, "", link.hash);
+      revealHash(options.article);
+      const heading = section?.querySelector<HTMLElement>("h2, h3");
+      if (heading) {
+        heading.tabIndex = -1;
+        heading.focus({ preventScroll: true });
+      }
+    }
     const remove = target.closest<HTMLButtonElement>("[data-remove-bookmark]");
     if (remove?.dataset.removeBookmark) {
       const previous = options.preferences.bookmarks;
@@ -83,10 +97,95 @@ export function mountNotesAndBookmarks(options: NotesBookmarksOptions): () => vo
       renderBookmarkList(options);
       const toggle = options.article.querySelector<HTMLButtonElement>(`[data-bookmark-section="${CSS.escape(remove.dataset.removeBookmark)}"]`);
       if (toggle) syncBookmark(toggle, false);
+      options.announce("Seção removida dos marcadores.");
     }
   }) as EventListener));
 
   return () => cleanups.reverse().forEach((cleanup) => cleanup());
+}
+
+function mountBookmarkFinder(): () => void {
+  const panel = document.querySelector<HTMLDetailsElement>(".bookmark-panel");
+  const content = panel?.querySelector<HTMLElement>(".bookmark-panel__content");
+  const summary = panel?.querySelector<HTMLElement>("summary");
+  if (!panel || !content || !summary) return () => undefined;
+  const groups = Array.from(content.querySelectorAll<HTMLElement>(".bookmark-panel__group"));
+  const shortcut = document.createElement("button");
+  shortcut.type = "button";
+  shortcut.className = "icon-button bookmark-shortcut";
+  shortcut.title = "Abrir marcadores (Alt+Shift+B)";
+  shortcut.setAttribute("aria-label", "Abrir marcadores");
+  shortcut.setAttribute("aria-keyshortcuts", "Alt+Shift+B");
+  const counter = document.createElement("span");
+  counter.dataset.bookmarkCount = "";
+  shortcut.append(counter);
+  document.body.append(shortcut);
+
+  const filter = document.createElement("input");
+  filter.type = "search";
+  filter.placeholder = "Filtrar marcadores";
+  filter.setAttribute("aria-label", "Filtrar marcadores e rascunhos");
+  filter.className = "bookmark-panel__filter";
+  const result = document.createElement("p");
+  result.className = "bookmark-panel__result";
+  result.setAttribute("role", "status");
+  content.prepend(filter, result);
+  const refresh = () => {
+    const query = normalizeText(filter.value);
+    let count = 0;
+    let matches = 0;
+    for (const group of groups) {
+      let visible = 0;
+      for (const item of group.querySelectorAll<HTMLElement>(".bookmark-list__item")) {
+        item.hidden = Boolean(query) && !normalizeText(item.textContent ?? "").includes(query);
+        if (!item.hidden) visible++;
+        count++;
+      }
+      group.hidden = Boolean(query) && visible === 0;
+      matches += visible;
+    }
+    shortcut.hidden = count === 0;
+    counter.textContent = String(count);
+    filter.hidden = count < 2 && !query;
+    result.hidden = !query;
+    result.textContent = matches ? `${matches} de ${count}` : "Nenhum marcador encontrado.";
+  };
+  const observer = new MutationObserver(refresh);
+  groups.forEach((group) => observer.observe(group, { childList: true, subtree: true }));
+  refresh();
+  const open = () => {
+    panel.open = true;
+    const drawerButton = document.querySelector<HTMLButtonElement>("[data-reader-drawer-open]");
+    if (drawerButton?.getAttribute("aria-expanded") === "false") drawerButton.click();
+    requestAnimationFrame(() => {
+      summary.focus({ preventScroll: true });
+      panel.scrollIntoView({ block: "start" });
+    });
+  };
+  const cleanups = [
+    listen(shortcut, "click", open),
+    listen(filter, "input", refresh),
+    listen(filter, "keydown", (event) => {
+      if (event.key !== "Escape" || !filter.value) return;
+      event.preventDefault();
+      event.stopPropagation();
+      filter.value = "";
+      refresh();
+    }),
+    listen(document, "keydown", (event) => {
+      if (event.code !== "KeyB" || !event.altKey || !event.shiftKey || event.metaKey || event.ctrlKey) return;
+      if (document.querySelector("dialog[open], body.menu-open")) return;
+      event.preventDefault();
+      open();
+    }),
+  ];
+  return () => {
+    observer.disconnect();
+    cleanups.forEach((cleanup) => cleanup());
+    shortcut.remove();
+    filter.remove();
+    result.remove();
+  };
 }
 
 function createNotePanel(
@@ -179,6 +278,7 @@ function renderBookmarkList(options: NotesBookmarksOptions): void {
     remove.type = "button";
     remove.dataset.removeBookmark = id;
     remove.setAttribute("aria-label", `Remover marcador ${link.textContent}`);
+    remove.className = "bookmark-list__remove";
     remove.textContent = "×";
     item.append(link, remove);
     list.append(item);

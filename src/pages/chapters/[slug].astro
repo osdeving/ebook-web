@@ -16,6 +16,10 @@ export function getStaticPaths() {
 }
 
 const { chapter } = Astro.props;
+const index = chapters.findIndex((item) => item.slug === chapter.slug);
+const previous = chapters[index - 1];
+const next = chapters[index + 1];
+const base = import.meta.env.BASE_URL;
 const source = trustedHtml(chapter.sourceSections.map(({ html }) => html).join("\n"));
 const discovery = buildDiscoveryData(chapters, references).chapters[chapter.slug]
   ?? { previews: {}, backlinks: {} };
@@ -26,6 +30,14 @@ const discovery = buildDiscoveryData(chapters, references).chapters[chapter.slug
     <ChapterHeader chapter={chapter} />
     <EnrichmentHost chapter={chapter} />
     <ChapterArticle chapter={chapter} html={source} />
+    <nav class="chapter-trail" aria-label="Navegação entre capítulos">
+      {previous && <a href={base + "chapters/" + previous.slug + "/"}>
+        <span>← Capítulo {previous.number}</span>{previous.title}
+      </a>}
+      {next ? <a href={base + "chapters/" + next.slug + "/"}>
+        <span>Capítulo {next.number} →</span>{next.title}
+      </a> : <a href={base}>Voltar à biblioteca</a>}
+    </nav>
     <Fragment slot="runtime">
       <ChapterDiscoveryData data={discovery} />
       <ReaderRuntime />

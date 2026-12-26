@@ -11,6 +11,11 @@ tradução como uma camada verificável e monta os demais recursos por âncoras.
 - **Leitura publicada:** <https://osdeving.github.io/ebook-web/>
 - **Código-fonte:** <https://github.com/osdeving/ebook-web>
 
+O leitor inclui os capítulos 1 a 5 e duas seleções da segunda edição de
+*An Introduction to Mathematical Cryptography*. O capítulo 6 cobre as seções
+6.1 e 6.2. O capítulo 7 cobre as seções 7.3 e 7.4. Os créditos de cada capítulo
+registram as páginas consultadas e a origem das figuras.
+
 ## Começar
 
 Requer Node.js 22.12 ou superior.

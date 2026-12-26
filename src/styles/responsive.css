@@ -39,8 +39,8 @@
 }
 
 @media (max-width: 760px) {
-  .hero { padding-block: 4rem; }
-  .hero h1 { font-size: clamp(2.8rem, 14vw, 4.8rem); }
+  .hero { padding-block: 2.5rem; }
+  .hero h1 { font-size: clamp(2.1rem, 9vw, 3.4rem); }
   .reader { width: min(calc(100% - 2rem), var(--content-width)); padding-top: 2.8rem; }
   .enrichment-toolbar {
     z-index: auto;
@@ -51,7 +51,7 @@
   .enrichment-toolbar__header { align-items: stretch; flex-direction: column; }
   .enrichment-toolbar__header > .enrichment-button { width: 100%; }
   .enrichment-layer-grid { grid-template-columns: 1fr 1fr; }
-  .enrichment-layer-option:last-of-type:nth-of-type(odd) { grid-column: 1 / -1; }
+
   .enrichment-section-tools { grid-template-columns: 1fr 1fr; }
   .enrichment-section-tools > button { width: 100%; }
 
@@ -108,5 +108,4 @@
 
 @media (max-width: 390px) {
   .enrichment-layer-grid, .enrichment-presets, .enrichment-toolbar__actions { display: grid; grid-template-columns: 1fr; }
-  .enrichment-layer-option:last-of-type:nth-of-type(odd) { grid-column: auto; }
 }

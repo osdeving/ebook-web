@@ -1,16 +1,16 @@
 <section class="section" id="sec-1-4" data-layer="source">
   <h2><span class="section-number">1.4</span> Números primos, fatoração única e corpos finitos</h2>
 
-  <p>Na <a href="#sec-1-3" data-source-xref>Seção 1.3</a>, estudamos a aritmética modular e vimos que faz sentido somar, subtrair e multiplicar inteiros módulo \(m\). A divisão, porém, pode ser problemática, pois só podemos dividir por \(a\) em \(\mathbb Z/m\mathbb Z\) se \(\gcd(a,m)=1\). Mas observe que, se o inteiro \(m\) é primo, podemos dividir por todo elemento não nulo de \(\mathbb Z/m\mathbb Z\). Começamos com uma breve discussão sobre números primos antes de retornar ao anel \(\mathbb Z/p\mathbb Z\), com \(p\) primo.</p>
+  <p>Na <a href="#sec-1-3" data-source-xref>Seção 1.3</a>, estudamos a aritmética modular e vimos que faz sentido somar, subtrair e multiplicar inteiros módulo \(m\). A divisão, porém, pode trazer dificuldades, pois em \(\mathbb Z/m\mathbb Z\) só podemos dividir por \(a\) se \(\gcd(a,m)=1\). Observe que, se \(m\) é primo, podemos dividir por qualquer elemento não nulo de \(\mathbb Z/m\mathbb Z\). Antes de voltar ao anel \(\mathbb Z/p\mathbb Z\), com \(p\) primo, vamos falar um pouco sobre os números primos.</p>
 
   <aside class="semantic definition" id="def-1-prime">
     <div class="semantic-header"><span class="semantic-label">Definição</span></div>
     <p>Um inteiro \(p\) é chamado de <strong>primo</strong> se \(p\ge 2\) e se os únicos inteiros positivos que dividem \(p\) são \(1\) e \(p\).</p>
   </aside>
 
-  <p>Por exemplo, os dez primeiros primos são \(2,3,5,7,11,13,17,19,23,29\), enquanto o centésimo milésimo primo é \(1299709\) e o milionésimo é \(15485863\). Existem infinitos primos, fato conhecido na Grécia antiga e que aparece como teorema nos <em>Elementos</em> de Euclides. (Veja o <a href="#exercicio-1-28" data-source-xref>Exercício 1.28</a>.)</p>
+  <p>Por exemplo, os dez primeiros primos são \(2,3,5,7,11,13,17,19,23,29\). O primo que ocupa a posição \(100\,000\) é \(1299709\) e o milionésimo é \(15485863\). Já se sabia na Grécia antiga que existem infinitos primos. Esse resultado aparece como teorema nos <em>Elementos</em> de Euclides. (Veja o <a href="#exercicio-1-28" data-source-xref>Exercício 1.28</a>.)</p>
 
-  <p>Um primo \(p\) é definido em termos dos números que dividem \(p\). Portanto, a proposição a seguir, que descreve uma propriedade útil dos números divisíveis por \(p\), não é óbvia e precisa ser demonstrada com cuidado. Observe que a proposição é falsa para números compostos. Por exemplo, \(6\) divide \(3\cdot10\), mas \(6\) não divide nem \(3\) nem \(10\).</p>
+  <p>Definimos um primo \(p\) pelos números que o dividem. Por isso, a proposição a seguir, que descreve uma propriedade útil dos números divisíveis por \(p\), não é óbvia e exige uma demonstração cuidadosa. Observe que a proposição é falsa para números compostos. Por exemplo, \(6\) divide \(3\cdot10\), mas \(6\) não divide nem \(3\) nem \(10\).</p>
 
   <aside class="semantic proposition" id="prop-1-19">
     <div class="semantic-header"><span class="semantic-label">Proposição</span><span class="semantic-title">1.19</span></div>
@@ -34,7 +34,7 @@
     <div class="semantic-header"><span class="semantic-label">Teorema</span><span class="semantic-title">1.20 — Teorema fundamental da aritmética</span></div>
     <p>Seja \(a\ge2\) um inteiro. Então \(a\) pode ser fatorado como produto de números primos</p>
     <div class="display-math">\[a=p_1^{e_1}p_2^{e_2}p_3^{e_3}\cdots p_r^{e_r}.\]</div>
-    <p>Além disso, exceto por uma reorganização da ordem dos primos, essa fatoração em potências de primos é única.</p>
+    <p>Além disso, essa fatoração em potências de primos é única, salvo pela ordem dos fatores.</p>
   </aside>
 
   <div class="semantic proof" id="proof-theorem-1-20">
@@ -59,13 +59,13 @@
 
   <p>Usando a notação \(\operatorname{ord}_p\), a fatoração de \(a\) pode ser escrita de forma sucinta como</p>
   <div class="display-math">\[a=\prod_{\substack{p\\\text{primo}}}p^{\operatorname{ord}_p(a)}.\]</div>
-  <p>Observe que esse produto faz sentido, pois \(\operatorname{ord}_p(a)\) é zero para todos, exceto um número finito de primos.</p>
+  <p>Observe que esse produto faz sentido, pois \(\operatorname{ord}_p(a)\) é zero para todos os primos, com exceção de uma quantidade finita deles.</p>
 
   <p>É útil ver \(\operatorname{ord}_p\) como uma função</p>
   <div class="equation" id="eq-1-7"><span class="equation-number">(1.7)</span>\[\operatorname{ord}_p:\{1,2,3,\ldots\}\longrightarrow\{0,1,2,3,\ldots\}.\]</div>
   <p>Essa função tem várias propriedades interessantes, algumas das quais são descritas no <a href="#exercicio-1-31" data-source-xref>Exercício 1.31</a>.</p>
 
-  <p>Observamos agora que, se \(p\) é primo, então todo número não nulo módulo \(p\) possui um inverso multiplicativo módulo \(p\). Isso significa que, quando fazemos aritmética módulo um primo \(p\), não apenas podemos somar, subtrair e multiplicar, mas também podemos dividir por números não nulos, assim como fazemos com números reais. Essa propriedade dos primos é suficientemente importante para que a enunciemos formalmente como uma proposição.</p>
+  <p>Observe agora que, se \(p\) é primo, todo número não nulo módulo \(p\) tem um inverso multiplicativo módulo \(p\). Assim, ao trabalhar módulo um primo \(p\), podemos somar, subtrair, multiplicar e também dividir por números não nulos, como fazemos com os números reais. Essa propriedade dos primos é tão importante que vamos enunciá-la formalmente em uma proposição.</p>
 
   <aside class="semantic proposition" id="prop-1-21">
     <div class="semantic-header"><span class="semantic-label">Proposição</span><span class="semantic-title">1.21</span></div>
@@ -88,17 +88,17 @@
 
   <p>A <a href="#prop-1-21" data-source-xref>Proposição 1.21</a> pode ser reformulada dizendo-se que, se \(p\) é primo, então</p>
   <div class="display-math">\[(\mathbb Z/p\mathbb Z)^*=\{1,2,3,4,\ldots,p-1\}.\]</div>
-  <p>Em outras palavras, quando o elemento \(0\) é removido de \(\mathbb Z/p\mathbb Z\), os elementos restantes são unidades e são fechados sob multiplicação.</p>
+  <p>Em outras palavras, ao retirarmos o elemento \(0\) de \(\mathbb Z/p\mathbb Z\), restam apenas unidades, que formam um conjunto fechado sob multiplicação.</p>
 
   <aside class="semantic definition" id="def-1-field">
     <div class="semantic-header"><span class="semantic-label">Definição</span></div>
     <p>Se \(p\) é primo, então o conjunto \(\mathbb Z/p\mathbb Z\) dos inteiros módulo \(p\), com suas regras de adição, subtração, multiplicação e divisão, é um exemplo de <strong>corpo</strong>. Se você estudou álgebra abstrata (ou consultou a <a href="../ch02/#sec-2-10" data-source-xref>Seção 2.10</a>), sabe que corpo é o nome geral de um anel (comutativo) no qual todo elemento não nulo possui um inverso multiplicativo. Você já conhece alguns outros corpos, por exemplo, o corpo dos números reais \(\mathbb R\), o corpo dos números racionais (frações) \(\mathbb Q\) e o corpo dos números complexos \(\mathbb C\).</p>
-    <p>O corpo \(\mathbb Z/p\mathbb Z\) dos inteiros módulo \(p\) tem apenas um número finito de elementos. Ele é um <strong>corpo finito</strong> e costuma ser denotado por \(\mathbb F_p\). Portanto, \(\mathbb F_p\) e \(\mathbb Z/p\mathbb Z\) são, na verdade, apenas duas notações diferentes para o mesmo objeto.<sup id="fnref-1-4-10"><a href="#fn-1-4-10" data-source-xref>10</a></sup> De modo semelhante, escrevemos \(\mathbb F_p^*\) de forma intercambiável para o grupo de unidades \((\mathbb Z/p\mathbb Z)^*\). Os corpos finitos têm importância fundamental em toda a criptografia e, de fato, em toda a matemática.</p>
+    <p>O corpo \(\mathbb Z/p\mathbb Z\) dos inteiros módulo \(p\) tem um número finito de elementos. É um <strong>corpo finito</strong> e costuma ser denotado por \(\mathbb F_p\). Portanto, \(\mathbb F_p\) e \(\mathbb Z/p\mathbb Z\) são apenas duas notações para o mesmo objeto.<sup id="fnref-1-4-10"><a href="#fn-1-4-10" data-source-xref>10</a></sup> Do mesmo modo, também podemos escrever \(\mathbb F_p^*\) para denotar o grupo de unidades \((\mathbb Z/p\mathbb Z)^*\). Os corpos finitos têm importância fundamental em toda a criptografia e, de fato, em toda a matemática.</p>
   </aside>
 
   <aside class="semantic remark" id="remark-1-23">
     <div class="semantic-header"><span class="semantic-label">Observação</span><span class="semantic-title">1.23</span></div>
-    <p>Embora \(\mathbb Z/p\mathbb Z\) e \(\mathbb F_p\) sejam usados para denotar o mesmo conceito, a igualdade de elementos é expressa de maneira um pouco diferente nos dois contextos. Para \(a,b\in\mathbb F_p\), a igualdade entre \(a\) e \(b\) é denotada por \(a=b\), enquanto, para \(a,b\in\mathbb Z/p\mathbb Z\), a igualdade entre \(a\) e \(b\) é denotada por equivalência módulo \(p\), isto é, \(a\equiv b\pmod p\).</p>
+    <p>Embora \(\mathbb Z/p\mathbb Z\) e \(\mathbb F_p\) denotem o mesmo conceito, a maneira de expressar a igualdade entre dois elementos varia um pouco conforme o contexto. Para \(a,b\in\mathbb F_p\), escrevemos \(a=b\). Para \(a,b\in\mathbb Z/p\mathbb Z\), expressamos a igualdade por uma congruência módulo \(p\), isto é, \(a\equiv b\pmod p\).</p>
   </aside>
 
   <ol class="footnotes" start="10">

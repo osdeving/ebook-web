@@ -13,9 +13,10 @@ import { mountSourcePermalinks } from "./permalinks";
 import { mountPreferences } from "./preferences";
 import { mountPrint } from "./print";
 import { mountReadingProgress } from "./progress";
+import { reconcileAnnotations } from "./annotation-revisions";
 import { mountSearch } from "./search";
 import { mountStudyProgress } from "./study-progress";
-import { createSafeStorage, defaultPreferences, validatePreferences } from "./storage";
+import { createSafeStorage, defaultPreferences, validatePreferences, recentChapterStorage } from "./storage";
 import {
   ENRICHMENT_LAYERS,
   type Disposable,
@@ -47,18 +48,15 @@ export async function bootstrapReader(options: BootstrapReaderOptions): Promise<
     validatePreferences,
   );
   const preferences = storage.load();
+  recentChapterStorage().save(options.chapterId);
   let sourceStateChanged = false;
   if (options.sourceHash && preferences.sourceHash !== options.sourceHash) {
     preferences.bookmarks = preferences.bookmarks.filter((id) => article.querySelector(`#${CSS.escape(id)}`));
-    // Marcadores de linha e rascunhos usam deslocamentos no texto renderizado.
-    // Uma nova fonte pode deslocá-los para outra frase, portanto é mais seguro
-    // invalidá-los do que exibir uma taxinha em uma posição enganosa.
-    preferences.textBookmarks = [];
-    preferences.inkNotes = [];
     preferences.notes = Object.fromEntries(Object.entries(preferences.notes).filter(([id]) => article.querySelector(`#${CSS.escape(id)}`)));
     preferences.progress = Object.fromEntries(Object.entries(preferences.progress).filter(([id]) => article.querySelector(`#${CSS.escape(id)}`)));
-    preferences.lastSection = undefined;
-    preferences.sourceHash = options.sourceHash;
+    if (preferences.lastSection && !article.querySelector(`section#${CSS.escape(preferences.lastSection)}`)) {
+      preferences.lastSection = undefined;
+    }
     sourceStateChanged = true;
   }
   let persistTimer = 0;
@@ -85,7 +83,6 @@ export async function bootstrapReader(options: BootstrapReaderOptions): Promise<
       savePreferences();
     }, 160);
   };
-  if (sourceStateChanged) persistNow();
   cleanups.push(listen(window, "pagehide", () => { persistNow(); }));
   cleanups.push(listen(document, "visibilitychange", () => {
     if (document.visibilityState === "hidden") persistNow();
@@ -155,6 +152,11 @@ export async function bootstrapReader(options: BootstrapReaderOptions): Promise<
 
   const featureCleanups = [
     safeMount("math", () => initializeMath({ root: article })),
+    safeMount("bookmark-migration", () => {
+      // Só depois do KaTeX a contagem de caracteres coincide com a da seleção.
+      reconcileAnnotations(article, preferences, options.sourceHash);
+      if (sourceStateChanged) persistNow();
+    }),
     safeMount("details", () => mountExclusiveSupplementDetails(article)),
     safeMount("notes-bookmarks", () => mountNotesAndBookmarks({ article, preferences, persist, persistNow, announce })),
     safeMount("study-progress", () => mountStudyProgress({ article, preferences, persist, announce })),
@@ -171,7 +173,7 @@ export async function bootstrapReader(options: BootstrapReaderOptions): Promise<
         persist();
       },
     })),
-    safeMount("search", () => mountSearch({ article, ensureLayer })),
+    safeMount("search", () => mountSearch({ article, ensureLayer, closeDrawer: () => drawer?.close(false) })),
     safeMount("print", () => mountPrint({ drawer })),
     safeMount("hash", () => {
       const revealCurrentHash = () => {

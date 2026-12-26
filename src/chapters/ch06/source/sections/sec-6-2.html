@@ -1,0 +1,109 @@
+<section class="chapter-section" id="sec-6-2">
+  <div class="section-heading">
+    <span class="section-number">6.2</span>
+    <h2>Curvas elípticas sobre corpos finitos</h2>
+  </div>
+
+<p>Na seção anterior, desenvolvemos a teoria das curvas elípticas por meio da geometria. Por exemplo, para definir a soma de dois pontos distintos \(P\) e \(Q\) de uma curva elíptica \(E\), traçamos a reta \(L\) que liga \(P\) a \(Q\) e encontramos o terceiro ponto em que \(L\) e \(E\) se interceptam, como ilustra a <a data-source-xref href="#fig-6-2">Figura 6.2</a>. Para aplicar a teoria das curvas elípticas à criptografia, porém, precisamos considerar curvas elípticas cujos pontos tenham coordenadas em um corpo finito \(\mathbb F_p\). É fácil fazer isso.</p>
+
+  <div class="semantic definition" id="def-6-corpo-finito">
+    <p><strong>Definição.</strong> Seja \(p\geq3\) um número primo. Uma curva elíptica sobre \(\mathbb F_p\) é uma equação da forma</p>
+    <div class="display-math">\[E:Y^2=X^3+AX+B\]</div>
+    <p>com \(A,B\in\mathbb F_p\) tais que \(4A^3+27B^2\ne0\). O conjunto dos pontos de \(E\) com coordenadas em \(\mathbb F_p\) é</p>
+    <div class="display-math">\[E(\mathbb F_p)=\{(x,y):x,y\in\mathbb F_p\text{ satisfazem }y^2=x^3+Ax+B\}\cup\{\mathcal O\}.\]</div>
+  </div>
+  <div class="semantic remark" id="remark-6-7">
+    <p><strong>Observação 6.7.</strong> As curvas elípticas sobre \(\mathbb F_2\) são, de fato, bastante importantes na criptografia, mas exigem equações mais complicadas. Por isso, deixamos a discussão dessas curvas para a Seção 6.7.</p>
+  </div>
+  <div class="semantic example" id="ex-6-8">
+    <p><strong>Exemplo 6.8.</strong> Considere a curva elíptica \(E:Y^2=X^3+3X+8\) sobre o corpo \(\mathbb F_{13}\). Podemos encontrar os pontos de \(E(\mathbb F_{13})\) substituindo todos os valores possíveis \(X=0,1,2,\ldots,12\) e verificando para quais valores de \(X\) a quantidade \(X^3+3X+8\) é um quadrado módulo 13. Por exemplo, fazendo \(X=0\), obtemos 8, que não é um quadrado módulo 13. Em seguida, tentamos \(X=1\), o que dá \(1+3+8=12\). Acontece que 12 é um quadrado módulo 13. De fato, tem duas raízes quadradas, \(5^2\equiv12\pmod{13}\) e \(8^2\equiv12\pmod{13}\). Isso nos dá dois pontos, \((1,5)\) e \((1,8)\), em \(E(\mathbb F_{13})\). Prosseguindo dessa maneira, chegamos à lista completa,</p>
+    <div class="display-math">\[\begin{aligned}
+      E(\mathbb F_{13})=\{&amp;\mathcal O,(1,5),(1,8),(2,3),(2,10),\\
+                        &amp;(9,6),(9,7),(12,2),(12,11)\}.
+    \end{aligned}\]</div>
+    <p>Assim, \(E(\mathbb F_{13})\) contém nove pontos.</p>
+  </div>
+
+  <p>Suponha agora que \(P\) e \(Q\) sejam dois pontos em \(E(\mathbb F_p)\) e que queiramos “somá-los”. Uma possibilidade é desenvolver uma teoria da geometria usando o corpo \(\mathbb F_p\) em lugar de \(\mathbb R\). Poderíamos, então, imitar as construções anteriores para definir \(P+Q\). Isso é possível e nos leva a uma área fascinante da matemática, chamada geometria algébrica. Para tornar a exposição mais breve, porém, vamos usar as fórmulas explícitas do <a data-source-xref href="#thm-6-6">Teorema 6.6</a> para somar pontos de \(E(\mathbb F_p)\). Cabe observar que, para compreender mais a fundo a teoria das curvas elípticas, é preciso recorrer a algumas das ferramentas e ao formalismo da geometria algébrica.</p>
+  <p>Sejam \(P=(x_1,y_1)\) e \(Q=(x_2,y_2)\) pontos de \(E(\mathbb F_p)\). Definimos a soma \(P+Q\) como o ponto \((x_3,y_3)\) obtido ao aplicar o algoritmo de adição em curvas elípticas (Teorema 6.6). Observe que as únicas operações usadas nesse algoritmo são adição, subtração, multiplicação e divisão, envolvendo os coeficientes de \(E\) e as coordenadas de \(P\) e \(Q\). Como esses coeficientes e essas coordenadas pertencem ao corpo \(\mathbb F_p\), obtemos um ponto \((x_3,y_3)\) cujas coordenadas estão em \(\mathbb F_p\). É claro que ainda não é evidente que \((x_3,y_3)\) pertença a \(E(\mathbb F_p)\).</p>
+
+  <div class="semantic theorem" id="thm-6-9">
+    <p><strong>Teorema 6.9.</strong> Seja \(E\) uma curva elíptica sobre \(\mathbb F_p\) e sejam \(P\) e \(Q\) pontos de \(E(\mathbb F_p)\).</p>
+    <ol class="alpha-list" type="a">
+      <li>O algoritmo de adição em curvas elípticas (Teorema 6.6), aplicado a \(P\) e \(Q\), produz um ponto de \(E(\mathbb F_p)\). Denotamos esse ponto por \(P+Q\).</li>
+      <li>Essa lei de adição em \(E(\mathbb F_p)\) satisfaz todas as propriedades enumeradas no Teorema 6.5. Em outras palavras, essa lei de adição faz de \(E(\mathbb F_p)\) um grupo finito.</li>
+    </ol>
+    <p><strong>Demonstração.</strong> As fórmulas do Teorema 6.6(e) são deduzidas substituindo a equação de uma reta na equação de \(E\) e resolvendo a equação em \(X\). Assim, o ponto resultante pertence automaticamente a \(E\), isto é, é uma solução da equação que define \(E\). Isso mostra por que (a) é verdadeiro, embora, quando \(P=Q\), seja necessário um pequeno argumento adicional para mostrar que o polinômio cúbico resultante tem uma raiz dupla.</p>
+    <p>Quanto a (b), a propriedade do elemento neutro decorre dos passos (a) e (b) do algoritmo de adição. A propriedade do inverso decorre claramente do passo (d), e a comutatividade é fácil de verificar, pois um breve exame do algoritmo mostra que trocar a ordem dos dois pontos leva ao mesmo resultado. Infelizmente, a associatividade não é tão evidente. É possível verificá-la diretamente usando as fórmulas do algoritmo de adição, embora haja muitos casos particulares a considerar. A alternativa é desenvolver uma parte maior da teoria geral das curvas elípticas, como se faz nas referências citadas na demonstração do Teorema 6.5.</p>
+  </div>
+  <div class="semantic example" id="ex-6-10">
+    <p><strong>Exemplo 6.10.</strong> Continuamos com a curva elíptica \(E:Y^2=X^3+3X+8\) sobre \(\mathbb F_{13}\) do Exemplo 6.8 e usamos o algoritmo de adição (Teorema 6.6) para somar os pontos \(P=(9,7)\) e \(Q=(1,8)\) em \(E(\mathbb F_{13})\). O passo (e) desse algoritmo nos diz que devemos primeiro calcular</p>
+    <div class="display-math">\[\lambda=\frac{y_2-y_1}{x_2-x_1}=\frac{8-7}{1-9}=\frac1{-8}=\frac15=8,\]</div>
+    <p>lembrando que todos os cálculos<sup id="fnref-6-5"><a href="#fn-6-5" data-source-xref>5</a></sup> são feitos no corpo \(\mathbb F_{13}\), de modo que \(-8=5\) e \(1/5=5^{-1}=8\). Em seguida, calculamos \(\nu=y_1-\lambda x_1=7-8\cdot9=-65=0\). Por fim, o algoritmo de adição nos diz que devemos calcular</p>
+    <div class="display-math">\[\begin{aligned}
+      x_3&amp;=\lambda^2-x_1-x_2=64-9-1=54=2,\\
+      y_3&amp;=-(\lambda x_3+\nu)=-8\cdot2=-16=10.
+    \end{aligned}\]</div>
+    <p>Isso completa o cálculo de \(P+Q=(1,8)+(9,7)=(2,10)\) em \(E(\mathbb F_{13})\).</p>
+    <p>De modo análogo, podemos usar o algoritmo de adição para somar \(P=(9,7)\) a si mesmo. Tendo em mente que todos os cálculos são feitos em \(\mathbb F_{13}\), encontramos</p>
+    <div class="display-math">\[\lambda=\frac{3x_1^2+A}{2y_1}=\frac{3\cdot9^2+3}{2\cdot7}=\frac{246}{14}=12\qquad\text{e}\qquad \nu=y_1-\lambda x_1=7-12\cdot9=3.\]</div>
+    <p>Então</p>
+    <div class="display-math">\[x_3=\lambda^2-x_1-x_2=12^2-9-9=9\qquad\text{e}\qquad y_3=-(\lambda x_3+\nu)=-(12\cdot9+3)=6,\]</div>
+    <p>de modo que \(P+P=(9,7)+(9,7)=(9,6)\) em \(E(\mathbb F_{13})\).</p>
+  </div>
+  <p>De maneira semelhante, podemos calcular a soma de cada par de pontos de \(E(\mathbb F_{13})\). Os resultados estão na Tabela 6.1.</p>
+  <p>É claro que \(E(\mathbb F_p)\) é um conjunto finito, pois há apenas um número finito de possibilidades para as coordenadas \(X\) e \(Y\). Mais precisamente, há \(p\) possibilidades para \(X\) e, para cada \(X\), a equação \(Y^2=X^3+AX+B\) mostra que há no máximo duas possibilidades para \(Y\). (Veja o Exercício 1.36.) Acrescentando o ponto extra \(\mathcal O\), vemos que \(\#E(\mathbb F_p)\) é no máximo \(2p+1\). Essa estimativa, porém, é consideravelmente maior do que o tamanho real.</p>
+  <div class="table-wrap" id="tab-6-1" tabindex="0" role="region" aria-label="Tabela 6.1. Tabela de adição para E sobre F₁₃, dada por Y² = X³ + 3X + 8.">
+    <table>
+      <caption>Tabela 6.1. Tabela de adição para E sobre F₁₃, dada por Y² = X³ + 3X + 8.</caption>
+      <thead><tr><th scope="col">+</th><th scope="col">O</th><th scope="col">(1,5)</th><th scope="col">(1,8)</th><th scope="col">(2,3)</th><th scope="col">(2,10)</th><th scope="col">(9,6)</th><th scope="col">(9,7)</th><th scope="col">(12,2)</th><th scope="col">(12,11)</th></tr></thead>
+      <tbody>
+      <tr><th scope="row">O</th><td>O</td><td>(1,5)</td><td>(1,8)</td><td>(2,3)</td><td>(2,10)</td><td>(9,6)</td><td>(9,7)</td><td>(12,2)</td><td>(12,11)</td></tr>
+      <tr><th scope="row">(1,5)</th><td>(1,5)</td><td>(2,10)</td><td>O</td><td>(1,8)</td><td>(9,7)</td><td>(2,3)</td><td>(12,2)</td><td>(12,11)</td><td>(9,6)</td></tr>
+      <tr><th scope="row">(1,8)</th><td>(1,8)</td><td>O</td><td>(2,3)</td><td>(9,6)</td><td>(1,5)</td><td>(12,11)</td><td>(2,10)</td><td>(9,7)</td><td>(12,2)</td></tr>
+      <tr><th scope="row">(2,3)</th><td>(2,3)</td><td>(1,8)</td><td>(9,6)</td><td>(12,11)</td><td>O</td><td>(12,2)</td><td>(1,5)</td><td>(2,10)</td><td>(9,7)</td></tr>
+      <tr><th scope="row">(2,10)</th><td>(2,10)</td><td>(9,7)</td><td>(1,5)</td><td>O</td><td>(12,2)</td><td>(1,8)</td><td>(12,11)</td><td>(9,6)</td><td>(2,3)</td></tr>
+      <tr><th scope="row">(9,6)</th><td>(9,6)</td><td>(2,3)</td><td>(12,11)</td><td>(12,2)</td><td>(1,8)</td><td>(9,7)</td><td>O</td><td>(1,5)</td><td>(2,10)</td></tr>
+      <tr><th scope="row">(9,7)</th><td>(9,7)</td><td>(12,2)</td><td>(2,10)</td><td>(1,5)</td><td>(12,11)</td><td>O</td><td>(9,6)</td><td>(2,3)</td><td>(1,8)</td></tr>
+      <tr><th scope="row">(12,2)</th><td>(12,2)</td><td>(12,11)</td><td>(9,7)</td><td>(2,10)</td><td>(9,6)</td><td>(1,5)</td><td>(2,3)</td><td>(1,8)</td><td>O</td></tr>
+      <tr><th scope="row">(12,11)</th><td>(12,11)</td><td>(9,6)</td><td>(12,2)</td><td>(9,7)</td><td>(2,3)</td><td>(2,10)</td><td>(1,8)</td><td>O</td><td>(1,5)</td></tr>
+    </tbody>
+    </table>
+  </div>
+  <p>Quando substituímos um valor de \(X\), há três possibilidades para a quantidade \(X^3+AX+B\). Em primeiro lugar, ela pode ser um resíduo quadrático módulo \(p\), caso em que tem duas raízes quadradas e obtemos dois pontos de \(E(\mathbb F_p)\). Isso ocorre cerca de 50% das vezes. Em segundo lugar, pode ser um não resíduo módulo \(p\), caso em que descartamos \(X\). Isso também acontece cerca de 50% das vezes. Em terceiro lugar, pode ser igual a zero, caso em que obtemos um ponto de \(E(\mathbb F_p)\), mas isso é muito raro.<sup id="fnref-6-6"><a href="#fn-6-6" data-source-xref>6</a></sup> Assim, poderíamos esperar que o número de pontos de \(E(\mathbb F_p)\) fosse aproximadamente</p>
+  <div class="display-math">\[\#E(\mathbb F_p)\approx50\%\cdot2\cdot p+1=p+1.\]</div>
+  <p>Um famoso teorema de Hasse, mais tarde amplamente generalizado por Weil e Deligne, afirma que isso é verdade, a menos de flutuações aleatórias.</p>
+  <div class="semantic theorem" id="thm-6-11">
+    <p><strong>Teorema 6.11 (Hasse).</strong> Seja \(E\) uma curva elíptica sobre \(\mathbb F_p\). Então</p>
+    <div class="display-math">\[\#E(\mathbb F_p)=p+1-t_p,\qquad\text{com}\quad |t_p|\leq2\sqrt p.\]</div>
+  </div>
+  <div class="semantic definition" id="def-6-traco">
+    <p><strong>Definição.</strong> A quantidade \(t_p=p+1-\#E(\mathbb F_p)\) que aparece no Teorema 6.11 é chamada de traço de Frobenius de \(E/\mathbb F_p\). Não explicaremos os motivos um tanto técnicos desse nome. Diremos apenas que \(t_p\) aparece como o traço de uma certa matriz \(2\times2\) que atua como transformação linear em um espaço vetorial bidimensional associado a \(E/\mathbb F_p\).</p>
+  </div>
+  <div class="semantic example" id="ex-6-12">
+    <p><strong>Exemplo 6.12.</strong> Seja \(E\) dada pela equação</p>
+    <div class="display-math">\[E:Y^2=X^3+4X+6.\]</div>
+    <p>Podemos considerar \(E\) como uma curva elíptica sobre \(\mathbb F_p\) para diferentes corpos finitos \(\mathbb F_p\) e contar o número de pontos de \(E(\mathbb F_p)\). A Tabela 6.2 apresenta os resultados para os primeiros números primos, junto com o valor de \(t_p\) e, para comparação, o valor de \(2\sqrt p\).</p>
+  </div>
+  <div class="table-wrap" id="tab-6-2" tabindex="0" role="region" aria-label="Tabela 6.2. Número de pontos e traço de Frobenius para E dada por Y² = X³ + 4X + 6.">
+    <table>
+      <caption>Tabela 6.2. Número de pontos e traço de Frobenius para E dada por Y² = X³ + 4X + 6.</caption>
+      <thead><tr><th scope="col">p</th><th scope="col">#E(Fₚ)</th><th scope="col">tₚ</th><th scope="col">2√p</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">3</th><td>4</td><td>0</td><td>3,46</td></tr>
+        <tr><th scope="row">5</th><td>8</td><td>-2</td><td>4,47</td></tr>
+        <tr><th scope="row">7</th><td>11</td><td>-3</td><td>5,29</td></tr>
+        <tr><th scope="row">11</th><td>16</td><td>-4</td><td>6,63</td></tr>
+        <tr><th scope="row">13</th><td>14</td><td>0</td><td>7,21</td></tr>
+        <tr><th scope="row">17</th><td>15</td><td>3</td><td>8,25</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="semantic remark" id="remark-6-13">
+    <p><strong>Observação 6.13.</strong> O teorema de Hasse (Teorema 6.11) fornece uma cota para \(\#E(\mathbb F_p)\), mas não um método para calcular essa quantidade. Em princípio, podemos substituir cada valor de \(X\) e comparar o valor de \(X^3+AX+B\) com uma tabela de quadrados módulo \(p\), mas isso leva tempo \(O(p)\) e, portanto, é muito ineficiente. Schoof [120] encontrou um algoritmo para calcular \(\#E(\mathbb F_p)\) em tempo \(O((\log p)^6)\), isto é, um algoritmo de tempo polinomial. Elkies e Atkin aperfeiçoaram o algoritmo de Schoof e o tornaram viável na prática. Hoje, ele é conhecido como algoritmo SEA. Não descreveremos o SEA, que usa técnicas avançadas da teoria das curvas elípticas. Veja [121]. Consulte também a Observação 6.32 da Seção 6.7 para conhecer outro algoritmo de contagem, de Satoh, desenvolvido para um tipo diferente de corpo finito.</p>
+  </div>
+  <ol class="footnotes" start="5">
+    <li id="fn-6-5">Esta é uma boa ocasião para aprender que \(1/5\) é um símbolo que representa uma solução da equação \(5x=1\). Para atribuir um valor a esse símbolo, é preciso saber a que conjunto esse valor pertence. Em \(\mathbb Q\), \(1/5\) é o número usual que você já conhece. Em \(\mathbb F_{13}\), o valor de \(1/5\) é 8, enquanto em \(\mathbb F_{11}\) é 9. Em \(\mathbb F_5\), não se atribui valor ao símbolo \(1/5\). <a data-source-xref href="#fnref-6-5" aria-label="Voltar à nota 5">↩</a></li>
+    <li id="fn-6-6">A congruência \(X^3+AX+B\equiv0\pmod p\) tem no máximo três soluções e, se \(p\) for grande, a probabilidade de escolher uma delas ao acaso é muito pequena. <a data-source-xref href="#fnref-6-6" aria-label="Voltar à nota 6">↩</a></li>
+  </ol>
+</section>

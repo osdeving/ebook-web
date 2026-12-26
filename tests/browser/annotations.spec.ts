@@ -112,6 +112,41 @@ test("atalho de teclado persiste o marcador mesmo ao fechar a aba imediatamente"
   await second.close();
 });
 
+test("atalho e filtro recuperam marcadores no celular, inclusive depois de uma revisão", async ({ page, context }) => {
+  const original = await context.newPage();
+  await original.setViewportSize({ width: 375, height: 812 });
+  await original.goto("/chapters/ch01/");
+  await waitForReader(original);
+  await original.locator('[data-bookmark-section="sec-1-1"]').click();
+  await selectSourceText(original.locator("#sec-1-1 > p").first(), 4, 42);
+  await expect(original.locator(".line-selection-toolbar")).toBeVisible();
+  await original.keyboard.press("Alt+Shift+M");
+  await expect(original.getByRole("button", { name: "Abrir marcadores" })).toHaveText("2");
+  await original.close();
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.goto("/");
+  await page.evaluate(() => {
+    const key = "ebook-web.ch01.reader.v1";
+    const saved = JSON.parse(localStorage.getItem(key)!);
+    saved.value.sourceHash = "versão anterior";
+    saved.value.textBookmarks[0].offset = 0;
+    delete saved.value.textBookmarks[0].sectionStamp;
+    localStorage.setItem(key, JSON.stringify(saved));
+  });
+  await page.goto("/chapters/ch01/");
+  await waitForReader(page);
+  await expect(page.locator("#sec-1-1 > p [data-text-bookmark-anchor]")).toHaveCount(1);
+  await page.getByRole("button", { name: "Abrir marcadores" }).click();
+  const filter = page.getByRole("searchbox", { name: "Filtrar marcadores e rascunhos" });
+  await filter.fill("sem correspondência");
+  await expect(page.locator(".bookmark-panel__result")).toHaveText("Nenhum marcador encontrado.");
+  await filter.press("Escape");
+  await expect(filter).toHaveValue("");
+  await page.locator("[data-bookmark-link]").click();
+  await expect(page.locator("[data-reader-drawer-open]")).toHaveAttribute("aria-expanded", "false");
+  await expect(page.locator("#sec-1-1 h2").first()).toBeFocused();
+});
+
 test("falha de quota mantém o rascunho aberto e não anuncia um salvamento falso", async ({ page }) => {
   await page.goto("/chapters/ch01/");
   await waitForReader(page);
@@ -140,10 +175,8 @@ test("falha de quota mantém o rascunho aberto e não anuncia um salvamento fals
   await expect(page.locator("[data-ink-note-anchor]")).toHaveCount(0);
 });
 
-test("mudança do hash apaga e persiste posições que poderiam apontar para outra frase", async ({ page }) => {
-  await page.goto("/chapters/ch01/");
-  await waitForReader(page);
-  const sourceHash = await page.locator("[data-chapter-id='ch01']").getAttribute("data-source-hash");
+test("revisão conserva anotações sem posição confirmada e permite editar e remover", async ({ page }) => {
+  await page.goto("/");
   await page.evaluate(() => {
     localStorage.setItem("ebook-web.ch01.reader.v1", JSON.stringify({
       schema: 1,
@@ -173,18 +206,43 @@ test("mudança do hash apaga e persiste posições que poderiam apontar para out
       },
     }));
   });
-  await page.reload();
+  await page.goto("/chapters/ch01/");
   await waitForReader(page);
+  const sourceHash = await page.locator("[data-chapter-id='ch01']").getAttribute("data-source-hash");
 
   await expect(page.locator("[data-text-bookmark-anchor], [data-ink-note-anchor]")).toHaveCount(0);
   expect(await page.evaluate(() => {
     const stored = JSON.parse(localStorage.getItem("ebook-web.ch01.reader.v1") ?? "{}");
     return {
-      text: stored.value?.textBookmarks?.length,
-      ink: stored.value?.inkNotes?.length,
+      text: stored.value?.textBookmarks?.[0]?.detached,
+      ink: stored.value?.inkNotes?.[0]?.detached,
       sourceHash: stored.value?.sourceHash,
     };
-  })).toEqual({ text: 0, ink: 0, sourceHash });
+  })).toEqual({ text: true, ink: true, sourceHash });
+  const shortcut = page.getByRole("button", { name: "Abrir marcadores" });
+  await shortcut.click();
+  await expect(page.locator("[data-text-bookmark-list]")).toContainText("posição antiga");
+  await expect(page.locator("[data-text-bookmark-link]")).toHaveCount(0);
+  await expect(page.getByText("Sem posição confirmada", { exact: false })).toHaveCount(2);
+  await page.getByRole("button", { name: "Abrir Rascunho antigo" }).click();
+  const dialog = page.locator("dialog.ink-note-dialog");
+  await dialog.getByLabel("Nome do rascunho").fill("Rascunho revisto");
+  await dialog.getByRole("button", { name: "Salvar rascunho" }).click();
+  await expect(dialog).not.toBeVisible();
+  await page.reload();
+  await waitForReader(page);
+  await expect(page.locator("[data-text-bookmark-anchor], [data-ink-note-anchor]")).toHaveCount(0);
+  await shortcut.click();
+  await page.getByRole("button", { name: "Remover marcador de trecho" }).click();
+  await page.getByRole("button", { name: "Abrir Rascunho revisto" }).click();
+  page.once("dialog", (confirmation) => confirmation.accept());
+  await dialog.getByRole("button", { name: "Apagar rascunho" }).click();
+  await expect(dialog).not.toBeVisible();
+  await expect(shortcut).toBeHidden();
+  expect(await page.evaluate(() => {
+    const stored = JSON.parse(localStorage.getItem("ebook-web.ch01.reader.v1") ?? "{}");
+    return [stored.value?.textBookmarks?.length, stored.value?.inkNotes?.length];
+  })).toEqual([0, 0]);
 });
 
 test("seletor de linha rejeita geometricamente fórmulas KaTeX e desenhos SVG", async ({ page }) => {

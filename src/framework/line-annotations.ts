@@ -4,6 +4,7 @@ import {
   placeSourceAnchor,
   sourcePositionFromPoint,
   sourceSectionLabel,
+  sourceSectionStamp,
   sourceSelection,
   type SourcePosition,
   type SourceSelection,
@@ -46,6 +47,9 @@ export function mountLineAnnotations(options: LineAnnotationsOptions): () => voi
       pendingInkPosition = undefined;
       restoreAnchors(options);
       renderLineAnnotationLists(options);
+      if (note?.detached) {
+        return document.querySelector<HTMLElement>('[data-ink-note-link="' + cssEscape(note.id) + '"]') ?? savedTarget;
+      }
       return anchorId
         ? document.querySelector<HTMLElement>('[data-ink-note-anchor="' + cssEscape(anchorId) + '"]') ?? savedTarget
         : savedTarget;
@@ -168,6 +172,11 @@ export function mountLineAnnotations(options: LineAnnotationsOptions): () => voi
     }
     const inkJump = target.closest<HTMLButtonElement>('[data-ink-note-link]');
     if (inkJump?.dataset.inkNoteLink) {
+      const note = options.preferences.inkNotes.find(({ id }) => id === inkJump.dataset.inkNoteLink);
+      if (note?.detached) {
+        editor.open(note, inkJump);
+        return;
+      }
       jumpToAnchor('ink-note', inkJump.dataset.inkNoteLink);
       return;
     }
@@ -231,18 +240,8 @@ export function mountLineAnnotations(options: LineAnnotationsOptions): () => voi
 export function renderLineAnnotationLists(options: LineAnnotationsOptions): void {
   const textHost = document.querySelector<HTMLElement>('[data-text-bookmark-list]');
   const inkHost = document.querySelector<HTMLElement>('[data-ink-note-list]');
-  const validText = options.preferences.textBookmarks.filter(({ sectionId, id }) => (
-    options.article.querySelector('#' + cssEscape(sectionId))
-    && document.querySelector('[data-text-bookmark-anchor="' + cssEscape(id) + '"]')
-  ));
-  const validInk = options.preferences.inkNotes.filter(({ sectionId, id }) => (
-    options.article.querySelector('#' + cssEscape(sectionId))
-    && document.querySelector('[data-ink-note-anchor="' + cssEscape(id) + '"]')
-  ));
-  options.preferences.textBookmarks = validText;
-  options.preferences.inkNotes = validInk;
-  if (textHost) renderTextBookmarks(textHost, validText, options.article);
-  if (inkHost) renderInkNotes(inkHost, validInk, options.article);
+  if (textHost) renderTextBookmarks(textHost, options.preferences.textBookmarks, options.article);
+  if (inkHost) renderInkNotes(inkHost, options.preferences.inkNotes, options.article);
   updateBookmarkCount(options);
 }
 
@@ -260,8 +259,8 @@ function saveTextBookmark(options: LineAnnotationsOptions, selection: SourceSele
     options.announce('O limite de 100 marcadores de trecho neste capítulo foi atingido.');
     return false;
   }
-  const duplicate = options.preferences.textBookmarks.find(({ sectionId, offset }) => (
-    sectionId === selection.sectionId && Math.abs(offset - selection.offset) <= 1
+  const duplicate = options.preferences.textBookmarks.find(({ sectionId, offset, detached }) => (
+    !detached && sectionId === selection.sectionId && Math.abs(offset - selection.offset) <= 1
   ));
   if (duplicate) {
     jumpToAnchor('text-bookmark', duplicate.id);
@@ -271,6 +270,7 @@ function saveTextBookmark(options: LineAnnotationsOptions, selection: SourceSele
   const bookmark: ReaderTextBookmark = {
     id: localId(),
     sectionId: selection.sectionId,
+    sectionStamp: sourceSectionStamp(options.article, selection.sectionId),
     offset: selection.offset,
     quote: selection.quote,
     createdAt: new Date().toISOString(),
@@ -322,6 +322,7 @@ function saveInkNote(
   const note: ReaderInkNote = {
     id: localId(),
     sectionId: position.sectionId,
+    sectionStamp: sourceSectionStamp(options.article, position.sectionId),
     offset: position.offset,
     label: draft.label,
     createdAt: new Date().toISOString(),
@@ -344,13 +345,16 @@ function saveInkNote(
 
 function restoreAnchors(options: LineAnnotationsOptions): void {
   options.article.querySelectorAll('[data-text-bookmark-anchor], [data-ink-note-anchor]').forEach((element) => element.remove());
-  options.preferences.textBookmarks = options.preferences.textBookmarks.filter((bookmark) => (
-    placeSourceAnchor(options.article, bookmark, createTextMarker(bookmark))
-  ));
-  options.preferences.inkNotes = options.preferences.inkNotes.filter((note) => {
-    const pin = createInkPin(note);
-    return placeSourceAnchor(options.article, note, pin);
-  });
+  for (const bookmark of options.preferences.textBookmarks) {
+    if (!bookmark.detached && !placeSourceAnchor(options.article, bookmark, createTextMarker(bookmark))) {
+      bookmark.detached = true;
+    }
+  }
+  for (const note of options.preferences.inkNotes) {
+    if (!note.detached && !placeSourceAnchor(options.article, note, createInkPin(note))) {
+      note.detached = true;
+    }
+  }
 }
 
 function createTextMarker(bookmark: ReaderTextBookmark): HTMLSpanElement {
@@ -430,14 +434,20 @@ function renderTextBookmarks(host: HTMLElement, bookmarks: readonly ReaderTextBo
   for (const bookmark of bookmarks) {
     const item = document.createElement('li');
     item.className = 'bookmark-list__item bookmark-list__item--stacked';
-    const jump = document.createElement('button');
-    jump.type = 'button';
+    const jump = bookmark.detached ? document.createElement('div') : document.createElement('button');
     jump.className = 'bookmark-list__link bookmark-list__link--quote';
-    jump.dataset.textBookmarkLink = bookmark.id;
+    if (!bookmark.detached) {
+      jump.setAttribute('type', 'button');
+      jump.dataset.textBookmarkLink = bookmark.id;
+    } else {
+      jump.style.cursor = 'auto';
+    }
     const quote = document.createElement('span');
     quote.textContent = '“' + bookmark.quote + '”';
     const context = document.createElement('small');
-    context.textContent = sourceSectionLabel(article, bookmark.sectionId) + ' · ' + formatDate(bookmark.createdAt);
+    context.textContent = bookmark.detached
+      ? 'Sem posição confirmada · ' + formatDate(bookmark.createdAt)
+      : sourceSectionLabel(article, bookmark.sectionId) + ' · ' + formatDate(bookmark.createdAt);
     jump.append(quote, context);
     item.append(jump, removeButton('Remover marcador de trecho', 'removeTextBookmark', bookmark.id));
     list.append(item);
@@ -461,9 +471,11 @@ function renderInkNotes(host: HTMLElement, notes: readonly ReaderInkNote[], arti
     jump.className = 'bookmark-list__link bookmark-list__link--quote';
     jump.dataset.inkNoteLink = note.id;
     const title = document.createElement('span');
-    title.textContent = '📌 ' + note.label;
+    title.textContent = note.detached ? 'Abrir ' + note.label : '📌 ' + note.label;
     const context = document.createElement('small');
-    context.textContent = sourceSectionLabel(article, note.sectionId) + ' · ' + formatDate(note.createdAt);
+    context.textContent = note.detached
+      ? 'Sem posição confirmada · ' + formatDate(note.createdAt)
+      : sourceSectionLabel(article, note.sectionId) + ' · ' + formatDate(note.createdAt);
     jump.append(title, context);
     item.append(jump, removeButton('Apagar rascunho ' + note.label, 'removeInkNote', note.id));
     list.append(item);

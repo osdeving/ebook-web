@@ -86,7 +86,12 @@ export type EnrichmentInitializer = (
   context: EnrichmentMountContext,
 ) => void | EnrichmentCleanup | Promise<void | EnrichmentCleanup>;
 
-export interface ReaderTextBookmark {
+interface ReaderAnchor {
+  sectionStamp?: string;
+  detached?: boolean;
+}
+
+export interface ReaderTextBookmark extends ReaderAnchor {
   id: string;
   sectionId: string;
   offset: number;
@@ -102,7 +107,7 @@ export interface ReaderInkStroke {
   points: ReaderInkPoint[];
 }
 
-export interface ReaderInkNote {
+export interface ReaderInkNote extends ReaderAnchor {
   id: string;
   sectionId: string;
   offset: number;

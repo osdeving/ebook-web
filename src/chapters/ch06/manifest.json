@@ -1,0 +1,28 @@
+{
+  "slug": "ch06",
+  "number": "6",
+  "title": "Curvas elípticas e criptografia",
+  "shortTitle": "Curvas elípticas",
+  "eyebrow": "Capítulo 6 · seleção traduzida",
+  "description": "Seções 6.1 e 6.2. A geometria da soma de pontos, as curvas sobre corpos finitos e o teorema de Hasse.",
+  "sourceHash": "3bffd58cc7ce4dc983abca48598760fdb8a9dac999264881a23fdac96cfd990a",
+  "textLength": 23872,
+  "toc": [
+    {
+      "id": "sec-6-1",
+      "number": "6.1",
+      "title": "Curvas elípticas",
+      "depth": 1
+    },
+    {
+      "id": "sec-6-2",
+      "number": "6.2",
+      "title": "Curvas elípticas sobre corpos finitos",
+      "depth": 1
+    }
+  ],
+  "sourceOrder": [
+    "source/sections/sec-6-1.html",
+    "source/sections/sec-6-2.html"
+  ]
+}

@@ -7,12 +7,12 @@ const base = import.meta.env.BASE_URL;
   <header class="discovery-hero">
     <p class="library-kicker">Todo o conteúdo publicado</p>
     <h1>Busca global</h1>
-    <p>Encontre seções, resultados, exercícios, soluções, laboratórios, referências, conceitos e rotas de estudo em uma única consulta.</p>
+    <p>Busque pelo assunto, pelo número de um exercício ou por uma frase entre aspas.</p>
   </header>
   <div class="global-search__query">
     <label>
       <span>O que você quer encontrar?</span>
-      <input type="search" autocomplete="off" autofocus placeholder="Ex.: inverso modular, Diffie–Hellman ou Exercício 1.25" data-global-search-query />
+      <input type="search" autocomplete="off" autofocus placeholder="Ex.: inverso modular, “divisibilidade” ou ex. 1.25" data-global-search-query />
     </label>
   </div>
   <div class="discovery-filters">
@@ -21,6 +21,9 @@ const base = import.meta.env.BASE_URL;
       <select data-global-search-kind>
         <option value="">Todos</option>
         <option value="source">Texto, resultados e exercícios</option>
+        <option value="exercise">Exercícios</option>
+        <option value="theorem">Teoremas</option>
+        <option value="definition">Definições</option>
         <option value="enrichment">Explicações e recursos</option>
         <option value="reference">Referências</option>
         <option value="glossary">Glossário e símbolos</option>
@@ -31,102 +34,108 @@ const base = import.meta.env.BASE_URL;
       <span>Capítulo</span>
       <select data-global-search-chapter>
         <option value="">Todos</option>
-        {chapters.map((chapter) => <option value={chapter.slug}>Capítulo {chapter.number}</option>)}
+        {chapters.map((chapter) => <option value={chapter.slug}>{chapter.number} · {chapter.title}</option>)}
       </select>
     </label>
   </div>
   <p class="discovery-status" role="status" aria-live="polite" data-global-search-status>Carregando índice…</p>
   <div class="global-search-results" data-global-search-results></div>
+  <button type="button" class="global-search__more" data-global-search-more hidden>Mostrar mais resultados</button>
   <p class="discovery-empty" hidden data-global-search-empty>Nenhum resultado corresponde à consulta e aos filtros.</p>
   <noscript><p class="discovery-empty">A busca global precisa de JavaScript. O texto dos capítulos continua disponível sem ele.</p></noscript>
 </section>
 
 <script>
-  interface SearchEntry {
-    id: string;
-    title: string;
-    excerpt: string;
-    searchText: string;
-    kind: string;
-    kindLabel: string;
-    href: string;
-    chapter?: string;
-    chapterLabel?: string;
-    layer?: string;
-  }
+  import type { SearchEntry } from "../lib/discovery";
+  import { findMatches, navigateResults, prepareSearch, renderMatch, searchTerms } from "../framework/search-query";
+
   const root = document.querySelector<HTMLElement>("[data-global-search]");
   const input = root?.querySelector<HTMLInputElement>("[data-global-search-query]");
   const kind = root?.querySelector<HTMLSelectElement>("[data-global-search-kind]");
   const chapter = root?.querySelector<HTMLSelectElement>("[data-global-search-chapter]");
   const status = root?.querySelector<HTMLElement>("[data-global-search-status]");
   const results = root?.querySelector<HTMLElement>("[data-global-search-results]");
+  const more = root?.querySelector<HTMLButtonElement>("[data-global-search-more]");
   const empty = root?.querySelector<HTMLElement>("[data-global-search-empty]");
   const baseUrl = new URL(import.meta.env.BASE_URL, location.origin);
-  let entries: SearchEntry[] = [];
-  const normalize = (value: string) => value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/\s+/g, " ").trim().toLocaleLowerCase("pt-BR");
   const sourceKinds = new Set(["section", "definition", "theorem", "proposition", "corollary", "example", "remark", "exercise", "equation", "figure", "table", "algorithm", "proof"]);
   const matchesKind = (entry: SearchEntry, wanted: string) => !wanted
     || (wanted === "source" && sourceKinds.has(entry.kind))
     || (wanted === "glossary" && (entry.kind === "glossary" || entry.kind === "symbol"))
     || entry.kind === wanted;
-  const render = () => {
-    if (!results) return;
-    results.replaceChildren();
-    const rawQuery = input?.value.trim() ?? "";
-    const needle = normalize(rawQuery);
-    const url = new URL(location.href);
-    if (rawQuery) url.searchParams.set("q", rawQuery);
-    else url.searchParams.delete("q");
-    history.replaceState(history.state, "", url);
-    if (needle.length < 2) {
-      if (status) status.textContent = `${entries.length} itens indexados · digite ao menos duas letras.`;
-      if (empty) empty.hidden = true;
-      return;
-    }
-    const terms = needle.split(" ").filter(Boolean);
-    const found = entries
-      .filter((entry) => terms.every((term) => entry.searchText.includes(term)))
-      .filter((entry) => matchesKind(entry, kind?.value ?? ""))
-      .filter((entry) => !chapter?.value || entry.chapter === chapter.value)
-      .slice(0, 80);
-    if (status) status.textContent = `${found.length} ${found.length === 1 ? "resultado" : "resultados"}${found.length === 80 ? " exibidos" : ""}.`;
-    if (empty) empty.hidden = found.length !== 0;
-    for (const entry of found) {
-      const card = document.createElement("article");
-      card.className = "global-search-result";
-      const meta = document.createElement("span");
-      meta.className = "global-search-result__meta";
-      meta.textContent = [entry.chapterLabel, entry.kindLabel].filter(Boolean).join(" · ");
-      const heading = document.createElement("h2");
-      const link = document.createElement("a");
-      link.href = new URL(entry.href, baseUrl).href;
-      link.textContent = entry.title;
-      heading.append(link);
-      const excerpt = document.createElement("p");
-      excerpt.textContent = entry.excerpt;
-      card.append(meta, heading, excerpt);
-      results.append(card);
-    }
-  };
-  const indexUrl = root?.dataset.indexUrl;
-  if (root && indexUrl) {
-    fetch(indexUrl)
+
+  if (root && input && kind && chapter && status && results && empty && more) {
+    const pageSize = 30;
+    const params = new URLSearchParams(location.search);
+    input.value = params.get("q") ?? "";
+    kind.value = params.get("tipo") ?? "";
+    chapter.value = params.get("capitulo") ?? "";
+    let index: ReturnType<typeof prepareSearch<SearchEntry>> | undefined;
+    let matches: SearchEntry[] = [];
+    let terms: string[] = [];
+
+    const showNext = () => {
+      const start = results.childElementCount;
+      for (const entry of matches.slice(start, start + pageSize)) {
+        const card = document.createElement("article");
+        card.className = "global-search-result";
+        const meta = document.createElement("span");
+        meta.className = "global-search-result__meta";
+        meta.textContent = [entry.chapterLabel, entry.kindLabel].filter(Boolean).join(" · ");
+        const heading = document.createElement("h2");
+        const link = document.createElement("a");
+        link.href = new URL(entry.href, baseUrl).href;
+        renderMatch(link, entry.title, terms);
+        heading.append(link);
+        const excerpt = document.createElement("p");
+        renderMatch(excerpt, entry.searchText || entry.excerpt, terms, true);
+        card.append(meta, heading, excerpt);
+        results.append(card);
+      }
+      more.hidden = results.childElementCount >= matches.length;
+      if (start) results.querySelectorAll<HTMLAnchorElement>("a")[start]?.focus();
+    };
+
+    const render = () => {
+      const url = new URL(location.href);
+      const query = input.value.trim();
+      terms = searchTerms(query);
+      for (const [key, value] of [["q", query], ["tipo", kind.value], ["capitulo", chapter.value]] as const) {
+        if (terms.length && value) url.searchParams.set(key, value);
+        else url.searchParams.delete(key);
+      }
+      if (url.href !== location.href) history.replaceState(history.state, "", url);
+      if (!index) return;
+      results.replaceChildren();
+      matches = terms.length ? findMatches(index.filter(({ entry }) =>
+        matchesKind(entry, kind.value) && (!chapter.value || entry.chapter === chapter.value)
+      ), terms) : [];
+      empty.hidden = !terms.length || matches.length > 0;
+      status.textContent = terms.length
+        ? matches.length + (matches.length === 1 ? " resultado" : " resultados")
+        : index.length + " itens indexados · digite um termo ou número.";
+      showNext();
+    };
+
+    input.addEventListener("input", render);
+    kind.addEventListener("change", render);
+    chapter.addEventListener("change", render);
+    more.addEventListener("click", showNext);
+    input.addEventListener("keydown", (event) => navigateResults(event, input, results));
+    results.addEventListener("keydown", (event) => navigateResults(event, input, results));
+
+    fetch(root.dataset.indexUrl!)
       .then((response) => {
-        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        if (!response.ok) throw new Error("HTTP " + response.status);
         return response.json();
       })
-      .then((value) => {
-        entries = Array.isArray(value) ? value : [];
-        const initial = new URL(location.href).searchParams.get("q") ?? "";
-        if (input) input.value = initial;
+      .then((entries: SearchEntry[]) => {
+        index = prepareSearch(entries);
         render();
       })
       .catch((error) => {
         console.error("[ebook-web] índice global indisponível", error);
-        if (status) status.textContent = "A busca global está temporariamente indisponível.";
+        status.textContent = "A busca global está temporariamente indisponível.";
       });
   }
-  input?.addEventListener("input", render);
-  kind?.addEventListener("change", render);
-  chapter?.addEventListener("change", render);
 </script>

@@ -1,0 +1,28 @@
+{
+  "slug": "ch07",
+  "number": "7",
+  "title": "Reticulados e criptografia",
+  "shortTitle": "Reticulados e criptografia",
+  "eyebrow": "Capítulo 7 · seleção traduzida",
+  "description": "Seções 7.3 e 7.4 da segunda edição. Espaços vetoriais, bases, reticulados e domínios fundamentais.",
+  "sourceHash": "f189cc8453deacc9798a25aebf13d5c7f12f3b528ffe9e25a9db2f6c8f7168f7",
+  "textLength": 23862,
+  "toc": [
+    {
+      "id": "sec-7-3",
+      "number": "7.3",
+      "title": "Uma breve revisão dos espaços vetoriais",
+      "depth": 1
+    },
+    {
+      "id": "sec-7-4",
+      "number": "7.4",
+      "title": "Reticulados: definições e propriedades básicas",
+      "depth": 1
+    }
+  ],
+  "sourceOrder": [
+    "source/sections/sec-7-3.html",
+    "source/sections/sec-7-4.html"
+  ]
+}

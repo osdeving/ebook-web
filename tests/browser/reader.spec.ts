@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 
 test("a biblioteca hidrata a ilha React e apresenta o catálogo", async ({ page }) => {
   await page.goto("/");
-  await expect(page.getByRole("heading", { name: "Explore o conteúdo de forma dinâmica." })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Introdução à criptografia matemática" })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Logaritmos discretos e Diffie–Hellman" })).toBeVisible();
   await expect(page.getByText("48 explicações")).toBeVisible();
   const total = await page.locator(".chapter-card").count();
@@ -101,7 +101,7 @@ test("o leitor oferece retorno acessível à biblioteca no desktop e no mobile",
   await expect(mobileHome).toBeVisible();
   await mobileHome.click();
   await expect(page).toHaveURL(/\/$/);
-  await expect(page.getByRole("heading", { name: "Explore o conteúdo de forma dinâmica." })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Introdução à criptografia matemática" })).toBeVisible();
 });
 
 test("cabeçalhos dos cards não criam coluna implícita nem vazam no mobile", async ({ page }) => {

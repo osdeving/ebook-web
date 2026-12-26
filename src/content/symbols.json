@@ -70,5 +70,33 @@
   { "id": "key-equivocation", "symbol": "H(K | C)", "meaning": "incerteza média restante sobre a chave K após observar o texto cifrado C", "href": "chapters/ch05/#prop-5-64", "chapter": "ch05" },
   { "id": "crypto-space-sizes", "symbol": "#K, #M, #C", "meaning": "quantidades de chaves, mensagens e textos cifrados de um criptossistema", "href": "chapters/ch05/#teorema-5-56", "chapter": "ch05" },
   { "id": "class-p-symbol", "symbol": "P", "meaning": "classe de problemas de decisão resolvíveis deterministicamente em tempo polinomial", "href": "chapters/ch05/#def-5-classe-p", "chapter": "ch05" },
-  { "id": "class-np-symbol", "symbol": "NP", "meaning": "classe de problemas de decisão com certificados verificáveis em tempo polinomial", "href": "chapters/ch05/#def-5-classe-np", "chapter": "ch05" }
+  { "id": "class-np-symbol", "symbol": "NP", "meaning": "classe de problemas de decisão com certificados verificáveis em tempo polinomial", "href": "chapters/ch05/#def-5-classe-np", "chapter": "ch05" },
+  {
+    "id": "curve-infinity",
+    "symbol": "𝒪",
+    "meaning": "ponto no infinito, elemento neutro da soma de pontos",
+    "chapter": "ch06",
+    "href": "chapters/ch06/#def-6-curva"
+  },
+  {
+    "id": "curve-point",
+    "symbol": "P ∈ E(𝔽ₚ)",
+    "meaning": "ponto da curva com coordenadas no corpo finito ou ponto no infinito",
+    "chapter": "ch06",
+    "href": "chapters/ch06/#def-6-corpo-finito"
+  },
+  {
+    "id": "frobenius-trace",
+    "symbol": "tₚ",
+    "meaning": "traço de Frobenius da curva sobre o corpo com p elementos",
+    "chapter": "ch06",
+    "href": "chapters/ch06/#def-6-traco"
+  },
+  {
+    "id": "lattice-volume",
+    "symbol": "det(L)",
+    "meaning": "volume de um domínio fundamental do reticulado L",
+    "chapter": "ch07",
+    "href": "chapters/ch07/#def-7-4-determinante"
+  }
 ]

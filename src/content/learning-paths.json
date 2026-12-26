@@ -212,5 +212,87 @@
       { "title": "Meça surpresa com entropia", "why": "Passe de probabilidades individuais à informação média e condicional.", "href": "chapters/ch05/#sec-5-6-2", "type": "Leitura e laboratório" },
       { "title": "Separe tempo polinomial de exponencial", "why": "Feche distinguindo tamanho da entrada, classes P e NP e reduções.", "href": "chapters/ch05/#sec-5-7", "type": "Complexidade" }
     ]
+  },
+  {
+    "id": "curvas-elipticas",
+    "title": "A geometria da soma de pontos",
+    "tagline": "Da reta secante ao ponto no infinito",
+    "description": "Acompanhe as construções da seção 6.1 e compare as figuras com a tabela da seção 6.2.",
+    "level": "Intermediário",
+    "duration": "1–2 horas",
+    "goal": "geometria",
+    "steps": [
+      {
+        "title": "Localize o terceiro ponto",
+        "why": "Siga a reta que passa por P e Q. Repare em qual ponto a reta volta a cruzar a curva.",
+        "href": "chapters/ch06/#fig-6-2",
+        "type": "Figura"
+      },
+      {
+        "title": "Confira a reflexão",
+        "why": "Refaça o exemplo e observe o que acontece com a ordenada de R.",
+        "href": "chapters/ch06/#ex-6-1",
+        "type": "Exemplo"
+      },
+      {
+        "title": "Resolva o caso horizontal",
+        "why": "Escolha o ponto que representa a soma e confira a resolução.",
+        "href": "chapters/ch06/#practice-6-1-reflexao",
+        "type": "Prática"
+      },
+      {
+        "title": "Examine a tangente vertical",
+        "why": "Leia a demonstração e compare a inclinação da tangente com a de uma secante.",
+        "href": "chapters/ch06/#exp-6-1-tangente-vertical",
+        "type": "Demonstração"
+      },
+      {
+        "title": "Leia a tabela de adição",
+        "why": "Compare a linha do ponto no infinito com o cabeçalho das colunas.",
+        "href": "chapters/ch06/#tab-6-1",
+        "type": "Tabela"
+      }
+    ]
+  },
+  {
+    "id": "base-e-area",
+    "title": "Bases e áreas de reticulados",
+    "tagline": "Do vetor ao paralelogramo",
+    "description": "Use a mudança de base para entender como os vetores geram a região que se repete no plano.",
+    "level": "Intermediário",
+    "duration": "1–2 horas",
+    "goal": "geometria",
+    "steps": [
+      {
+        "title": "Reconheça uma base",
+        "why": "Compare as condições de independência linear e de geração do espaço.",
+        "href": "chapters/ch07/#def-7-3-base",
+        "type": "Definição"
+      },
+      {
+        "title": "Mude as coordenadas",
+        "why": "Escreva o mesmo vetor em outra base e confira os coeficientes.",
+        "href": "chapters/ch07/#practice-7-3-coordenadas",
+        "type": "Prática"
+      },
+      {
+        "title": "Compare as translações",
+        "why": "Observe como os paralelogramos preenchem o plano.",
+        "href": "chapters/ch07/#fig-7-2",
+        "type": "Figura"
+      },
+      {
+        "title": "Relacione área e determinante",
+        "why": "Identifique a base e a altura na demonstração.",
+        "href": "chapters/ch07/#exp-7-4-altura-area",
+        "type": "Demonstração"
+      },
+      {
+        "title": "Deslize o lado superior",
+        "why": "Mantenha a altura fixa e compare as áreas. Depois varie a altura.",
+        "href": "chapters/ch07/#lab-7-4-paralelogramo",
+        "type": "Laboratório"
+      }
+    ]
   }
 ]

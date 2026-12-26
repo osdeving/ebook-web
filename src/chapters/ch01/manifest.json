@@ -5,8 +5,8 @@
   "shortTitle": "Introdução à criptografia",
   "eyebrow": "Capítulo 1 · tradução para português",
   "description": "Das cifras de substituição à aritmética modular, aos corpos finitos e às primeiras ideias de criptografia simétrica e assimétrica.",
-  "sourceHash": "5ce4847d9dd0a9f2df5e3bfe461e1b48e31b9b92f1f7fdf64cd96cbf1e717f4c",
-  "textLength": 146602,
+  "sourceHash": "3daf469d2828eec3c622dfafb26ccad43aba3fd064a3625372cc5d115d16b339",
+  "textLength": 146073,
   "toc": [
     {
       "id": "sec-1-1",

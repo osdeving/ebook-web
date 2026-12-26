@@ -1,18 +1,18 @@
 <section class="section" id="sec-1-2" data-layer="source">
   <h2><span class="section-number">1.2</span> Divisibilidade e máximos divisores comuns</h2>
 
-  <p>Grande parte da criptografia moderna é construída sobre os fundamentos da álgebra e da teoria dos números. Portanto, antes de explorar a criptografia, precisamos desenvolver algumas ferramentas importantes. Nas próximas quatro seções, iniciamos esse desenvolvimento descrevendo e demonstrando resultados fundamentais dessas áreas. Se você já estudou teoria dos números em outro curso, uma breve revisão deste material será suficiente. Mas, se o material for novo para você, é essencial estudá-lo com atenção e resolver os exercícios apresentados no fim do capítulo.</p>
+  <p>Grande parte da criptografia moderna se apoia na álgebra e na teoria dos números. Por isso, antes de estudar criptografia, precisamos desenvolver algumas ferramentas. Nas próximas quatro seções, vamos apresentar e demonstrar resultados fundamentais dessas duas áreas. Se você já estudou teoria dos números em outro curso, basta uma breve revisão. Se este for seu primeiro contato com o assunto, é essencial estudar o material com atenção e resolver os exercícios do fim do capítulo.</p>
 
   <p>No nível mais básico, a teoria dos números é o estudo dos números naturais</p>
   <div class="display-math">\[1,2,3,4,5,6,\ldots,\]</div>
   <p>ou, de maneira um pouco mais geral, o estudo dos inteiros</p>
   <div class="display-math">\[\ldots,-5,-4,-3,-2,-1,0,1,2,3,4,5,\ldots.\]</div>
 
-  <p>O conjunto dos inteiros é denotado pelo símbolo \(\mathbb Z\). Os inteiros podem ser somados, subtraídos e multiplicados da maneira usual e satisfazem todas as regras usuais da aritmética — lei comutativa, lei associativa, lei distributiva e assim por diante. O conjunto dos inteiros, com suas regras de adição e multiplicação, é um exemplo de anel. Veja a <a href="../ch02/#sec-2-10-1" data-source-xref>Seção 2.10.1</a> para saber mais sobre a teoria dos anéis.</p>
+  <p>Denotamos o conjunto dos inteiros por \(\mathbb Z\). Podemos somar, subtrair e multiplicar inteiros como de costume. Valem todas as regras usuais da aritmética, como as leis comutativa, associativa e distributiva. O conjunto dos inteiros, com as regras de adição e multiplicação, é um exemplo de anel. Para saber mais sobre a teoria dos anéis, veja a <a href="../ch02/#sec-2-10-1" data-source-xref>Seção 2.10.1</a>.</p>
 
-  <p>Se \(a\) e \(b\) são inteiros, podemos somá-los, \(a+b\), subtraí-los, \(a-b\), e multiplicá-los, \(a\cdot b\). Em cada caso, obtemos um inteiro como resultado. Essa propriedade de permanecer dentro do conjunto original depois de aplicar operações a um par de elementos é característica de um anel.</p>
+  <p>Se \(a\) e \(b\) são inteiros, podemos somá-los, \(a+b\), subtraí-los, \(a-b\), e multiplicá-los, \(a\cdot b\). Em cada caso, o resultado é um inteiro. Essa propriedade de obter um elemento do próprio conjunto ao aplicar as operações a dois de seus elementos é característica de um anel.</p>
 
-  <p>Mas, se quisermos permanecer entre os inteiros, nem sempre poderemos dividir um inteiro por outro. Por exemplo, não podemos dividir \(3\) por \(2\), pois não existe inteiro igual a \(\frac32\). Isso conduz ao conceito fundamental de divisibilidade.</p>
+  <p>Já a divisão de um inteiro por outro nem sempre dá um inteiro. Por exemplo, não podemos dividir \(3\) por \(2\) e obter um inteiro, pois nenhum inteiro é igual a \(\frac32\). Isso nos leva ao conceito fundamental de divisibilidade.</p>
 
   <aside class="semantic definition" id="def-1-divisibility">
     <div class="semantic-header"><span class="semantic-label">Definição</span></div>
@@ -50,10 +50,10 @@
 
   <aside class="semantic definition" id="def-1-gcd">
     <div class="semantic-header"><span class="semantic-label">Definição</span></div>
-    <p>Um <strong>divisor comum</strong> de dois inteiros \(a\) e \(b\) é um inteiro positivo \(d\) que divide ambos. O <strong>máximo divisor comum</strong> de \(a\) e \(b\) é, como o nome sugere, o maior inteiro positivo \(d\) tal que \(d\mid a\) e \(d\mid b\). O máximo divisor comum de \(a\) e \(b\) é denotado por \(\gcd(a,b)\). Quando não houver possibilidade de confusão, ele também será às vezes denotado por \((a,b)\). Se \(a\) e \(b\) forem ambos \(0\), então \(\gcd(a,b)\) não estará definido.</p>
+    <p>Um <strong>divisor comum</strong> de dois inteiros \(a\) e \(b\) é um inteiro positivo \(d\) que divide ambos. O <strong>máximo divisor comum</strong> de \(a\) e \(b\) é, como o nome sugere, o maior inteiro positivo \(d\) tal que \(d\mid a\) e \(d\mid b\). Denotamos esse número por \(\gcd(a,b)\). Quando não há risco de confusão, também usamos a notação \((a,b)\). Se \(a\) e \(b\) forem ambos iguais a \(0\), \(\gcd(a,b)\) não está definido.</p>
   </aside>
 
-  <p>É curioso que um conceito tão simples quanto o máximo divisor comum tenha tantas aplicações. Veremos em breve que existe um método rápido e eficiente para calcular o máximo divisor comum de quaisquer dois inteiros, fato que tem consequências poderosas e de grande alcance.</p>
+  <p>É curioso que um conceito tão simples quanto o máximo divisor comum tenha tantas aplicações. Logo veremos que há um método rápido e eficiente para calcular o máximo divisor comum de dois inteiros quaisquer. Esse fato tem consequências de grande alcance.</p>
 
   <aside class="semantic example" id="example-1-5">
     <div class="semantic-header"><span class="semantic-label">Exemplo</span><span class="semantic-title">1.5</span></div>
@@ -66,7 +66,7 @@
       \text{Divisores de }2024&amp;=\{1,2,4,8,11,22,23,44,46,88,92,184,253,506,1012,2024\}.
       \end{aligned}
     \]</div>
-    <p>Examinando as duas listas, vemos que a maior entrada comum é \(44\). Mesmo nesse pequeno exemplo, fica claro que esse não é um método muito eficiente. Se algum dia precisarmos calcular máximos divisores comuns de números grandes, teremos de encontrar uma abordagem mais eficiente.</p>
+    <p>Ao comparar as duas listas, vemos que o maior número que aparece em ambas é \(44\). Mesmo com números tão pequenos, já se percebe que o método é pouco eficiente. Para calcular o máximo divisor comum de números grandes, teremos de encontrar um método mais eficiente.</p>
   </aside>
 
   <p>A chave para um algoritmo eficiente de cálculo de máximos divisores comuns é a divisão com resto, que é simplesmente o método de “divisão longa” aprendido na escola. Assim, se \(a\) e \(b\) são inteiros positivos e tentamos dividir \(a\) por \(b\), obtemos um quociente \(q\) e um resto \(r\), sendo o resto \(r\) menor que \(b\). Por exemplo,</p>

@@ -5,8 +5,8 @@
   "shortTitle": "Fatoração de inteiros e RSA",
   "eyebrow": "Capítulo 3 · tradução para português",
   "description": "Da fórmula de Euler e do RSA aos testes de primalidade, algoritmos de fatoração, crivos, reciprocidade quadrática e cifragem probabilística.",
-  "sourceHash": "6c9dfb0f00f6ce11a715fae0092b11b53d9f0e76c9a5a4dec4b215a46ace1180",
-  "textLength": 184716,
+  "sourceHash": "d30fd51abd624b986d42a37f5f547b98530f69d5e39f84efdd8cc418165cdd9a",
+  "textLength": 184694,
   "toc": [
     {
       "id": "sec-3-1",
