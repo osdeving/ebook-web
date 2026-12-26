@@ -158,7 +158,9 @@ test("manifesto e instalação offline incluem o leitor completo desde a primeir
   await page.evaluate(() => navigator.serviceWorker.ready);
   await expect.poll(() => page.evaluate(() => Boolean(navigator.serviceWorker.controller))).toBe(true);
   const cached = await page.evaluate(async () => {
-    const cache = await caches.open("ebook-web-v7");
+    const name = (await caches.keys()).find((key) => key.startsWith("ebook-web-v"));
+    if (!name) throw new Error("Cache do leitor ausente");
+    const cache = await caches.open(name);
     return (await cache.keys()).map(({ url }) => url);
   });
   expect(cached.length).toBeGreaterThan(70);
@@ -168,6 +170,8 @@ test("manifesto e instalação offline incluem o leitor completo desde a primeir
   expect(cached.some((url) => url.endsWith("/chapters/ch03/"))).toBe(true);
   expect(cached.some((url) => url.endsWith("/chapters/ch04/"))).toBe(true);
   expect(cached.some((url) => url.endsWith("/chapters/ch05/"))).toBe(true);
+  expect(cached.some((url) => url.endsWith("/chapters/ch06/"))).toBe(true);
+  expect(cached.some((url) => url.endsWith("/chapters/ch07/"))).toBe(true);
 
   await context.setOffline(true);
   await page.goto("/chapters/ch01/?offline=1#sec-1-3");
@@ -208,7 +212,9 @@ test("manifesto e instalação offline incluem o leitor completo desde a primeir
   await page.goto("/search/?q=privacidade");
   await expect(page).toHaveTitle(/Busca global/);
   await expect.poll(() => page.evaluate(async () => {
-    const cache = await caches.open("ebook-web-v7");
+    const name = (await caches.keys()).find((key) => key.startsWith("ebook-web-v"));
+    if (!name) throw new Error("Cache do leitor ausente");
+    const cache = await caches.open(name);
     return (await cache.keys()).some(({ url }) => new URL(url).search.length > 0);
   })).toBe(false);
   expect(errors).toEqual([]);
